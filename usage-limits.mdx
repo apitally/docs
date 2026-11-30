@@ -19,9 +19,9 @@ The API consumers limit is based on the number of unique consumers that have mad
 
 ## Monthly quotas
 
-Monthly quotas apply to request logs, application logs and spans in traces. Quotas are based on calendar months and reset at the start of each month.
+There are two monthly quotas: one for request logs and one shared by application logs and spans in traces. Quotas are based on calendar months and reset at the start of each month.
 
-If you exceed a monthly quota, Apitally stops ingesting new request logs, application logs or spans (depending on which quota was exceeded) until the start of the next month. Your API metrics are not affected.
+If you exceed a monthly quota, Apitally stops ingesting the data covered by that quota until the start of the next month. Your API metrics are not affected.
 
 <Tip>You can use sampling to reduce the volume of logs and traces ingested and stay within quotas. See the [SDK reference](/sdk-reference/overview) for details.</Tip>
 
