@@ -16,17 +16,20 @@ The *Requests* tab provides different breakdowns of the requests made to the API
 
 - Total requests
 - Requests per minute
-- Successful requests
+- Unique consumers
 - Client errors
 - Server errors
 
 Below the summary, you find a bar chart showing the distribution of requests over time, broken down by response status code.
 You can hover over the bars to see the exact number of requests for each status code.
-By clicking on the bars of dragging to select a range, you can zoom in on a specific time period.
+By clicking on the bars or dragging to select a range, you can zoom in on a specific time period.
 
-The horizontal bar chart at the bottom shows which API consumers have been making the most requests to this endpoint (top 10).
-Again, this is broken down by status codes.
-You can filter to one of the consumers by clicking on the respective bar.
+At the bottom, you find a log of the most recent requests to the endpoint.
+
+## Consumers
+
+The *Consumers* tab shows a chart of unique consumers over time and a table of the consumers that made requests to the endpoint.
+Clicking on a consumer filters the *Requests* tab to that consumer.
 
 ## Errors
 
