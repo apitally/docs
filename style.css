@@ -47,6 +47,14 @@ html.dark #page-context-menu-button {
   }
 }
 
+.screenshot-shadow {
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+html.dark .screenshot-shadow {
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
 header a:has(> .nav-logo) {
   flex-shrink: 0;
 }
