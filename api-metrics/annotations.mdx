@@ -1,0 +1,43 @@
+---
+title: Annotations
+description: Mark deployments, configuration changes and incidents on your API metrics charts.
+---
+
+Annotations mark events on the *Traffic*, *Errors*, *Performance* and *Resources* dashboards and in endpoint details. Use them to see whether a spike in errors or a change in response times coincides with a deployment.
+
+<img src="https://assets.apitally.io/docs/2026-12-14/annotations.webp" alt="Error rate chart with a pin showing when v1.2.3 was deployed to prod" className="rounded-xl border border-black/10 screenshot-shadow block dark:hidden" />
+<img src="https://assets.apitally.io/docs/2026-12-14/annotations-dark.webp" alt="Error rate chart with a pin showing when v1.2.3 was deployed to prod" className="rounded-xl border border-white/10 screenshot-shadow hidden dark:block" />
+
+Hover over a pin to see its label, or click it to see the details. A numbered pin groups nearby annotations. Click it to see them all.
+
+To hide or show annotations for the app, hover over a chart and click the pin icon in the top-right corner.
+
+## Add an annotation
+
+Team admins and owners can add, edit and delete annotations on the dashboards.
+
+1. Hover over a chart and click **+** in the top-right corner.
+2. Enter a label. If the event happened earlier, adjust the date and time.
+3. Choose a specific environment or *All environments*. You can also add a link to release notes, a pull request or an incident report.
+4. Click *Submit*.
+
+To edit or delete an annotation, click its pin and open the three-dot menu.
+
+## Mark deployments automatically
+
+After a successful deployment, have your CI/CD pipeline call the [Create annotation](/api-reference/annotations/create-annotation) endpoint. Set `APITALLY_API_KEY` to a [service API key](/api-reference#authentication) with *Read & write* access and replace `123` with your [app ID](/api-reference/apps/list-apps).
+
+```bash
+curl --fail -H "Api-Key: $APITALLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "label": "Deploy v1.2.3",
+    "env": "prod",
+    "url": "https://github.com/example/api/releases/tag/v1.2.3"
+  }' \
+  https://api.apitally.io/v1/apps/123/annotations
+```
+
+If you omit `timestamp`, Apitally uses the time it receives the request. If you omit `env`, the annotation applies to all environments.
+
+You can also manage annotations through the [Apitally MCP server](/agents/mcp-server#tools).
