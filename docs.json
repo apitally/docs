@@ -69,7 +69,8 @@
               "api-metrics/performance",
               "api-metrics/consumers",
               "api-metrics/endpoints",
-              "api-metrics/resources"
+              "api-metrics/resources",
+              "api-metrics/annotations"
             ]
           },
           {

@@ -1,0 +1,44 @@
+---
+title: Annotations
+description: Mark events on your dashboard charts with labels and optional links.
+---
+
+Annotations appear as pins on your app's charts. Each annotation has a label and a timestamp. You can also link to more details and specify which environment the event applies to.
+
+<img src="https://assets.apitally.io/docs/2026-12-14/annotations.webp" alt="Error rate chart with the Deploy v1.2.3 annotation open, showing the time, prod environment and Details link" className="rounded-xl border border-black/10 screenshot-shadow block dark:hidden" />
+<img src="https://assets.apitally.io/docs/2026-12-14/annotations-dark.webp" alt="Error rate chart with the Deploy v1.2.3 annotation open, showing the time, prod environment and Details link" className="rounded-xl border border-white/10 screenshot-shadow hidden dark:block" />
+
+Hover over a pin to see its label, or click it to see the details. When pins would overlap, Apitally groups them under a numbered pin. Click it to see each annotation and its timestamp.
+
+When you filter by environment, the charts show annotations for that environment and those that apply to the entire app. To hide or show annotations for the app, hover over a chart and click the pin icon in the top-right corner.
+
+## Manage annotations
+
+### Dashboard
+
+You can add, edit and delete annotations in the dashboard. To add one:
+
+1. Hover over a dashboard chart and click **+** in the top-right corner.
+2. Enter a label and set the date and time of the event. The form defaults to the current time.
+3. Optionally, enter a URL for the *Details* link.
+4. Optionally, choose an environment.
+5. Click *Submit*.
+
+To edit or delete an annotation, click its pin on a dashboard chart and open the three-dot menu.
+
+### API and MCP
+
+You can also manage annotations through the [Apitally API](/api-reference#annotations) or the [MCP server](/agents/mcp-server#tools).
+
+For example, this `curl` command creates an annotation for a deployment to `prod` and links it to the release notes in GitHub.
+
+```bash
+curl --fail -H "Api-Key: $APITALLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "label": "Deploy v1.2.3",
+    "env": "prod",
+    "url": "https://github.com/example/api/releases/tag/v1.2.3"
+  }' \
+  https://api.apitally.io/v1/apps/123/annotations
+```

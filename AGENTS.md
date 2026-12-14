@@ -6,6 +6,10 @@ Public documentation for Apitally at https://docs.apitally.io, built with Mintli
 
 The readers are developers setting up and using Apitally. Write for them: clear, direct and technically accurate. No filler, marketing language, hedging or generic AI phrasing; every word must earn its place.
 
+- **Explain the feature, not its use cases.** Start with the general capability. Use concrete examples to illustrate it, clearly distinguishing examples from supported functionality, requirements and limitations.
+- **Write for the purpose of the page.** A feature guide explains what something does, why it's useful and how to use it. Link to reference documentation for technical details rather than reproducing them.
+- **Check implications, not just literal accuracy.** Consider what a reader unfamiliar with the product would conclude from each sentence. Avoid wording that implies unsupported capabilities, restrictions or requirements.
+
 Treat every sentence in these docs as production code that thousands of developers rely on. Before writing any text, work out what the reader needs to know and why. Then write a draft, read it as that reader, and question every word: is it accurate, necessary and unambiguous, and is it consistent with the rest of the docs and the source it describes? Revise until you would sign off on it yourself. Only present text you believe is final, not a first attempt.
 
 Read the whole page before editing it. Put new information where a reader working through the page would look for it, and integrate it into the existing text: rework, merge or reorder the surrounding sentences, or restructure the section if needed, instead of appending a sentence to the nearest paragraph. After every edit, reread the whole page and check that it still reads in a logical order, without repetition or contradiction, as if it had been written in one pass.
