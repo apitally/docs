@@ -12,22 +12,25 @@ Hover over a pin to see its label, or click it to see the details. When pins wou
 
 When you filter by environment, the charts show annotations for that environment and those that apply to the entire app. To hide or show annotations for the app, hover over a chart and click the pin icon in the top-right corner.
 
-## Manage annotations in the dashboard
+## Manage annotations
 
-Team admins and owners can add, edit and delete annotations. To add one:
+### Dashboard
+
+You can add, edit and delete annotations in the dashboard. To add one:
 
 1. Hover over a dashboard chart and click **+** in the top-right corner.
 2. Enter a label and set the date and time of the event. The form defaults to the current time.
 3. Optionally, enter a URL for the *Details* link.
-4. Choose an environment or *All environments* and click *Submit*.
+4. Optionally, choose an environment.
+5. Click *Submit*.
 
 To edit or delete an annotation, click its pin on a dashboard chart and open the three-dot menu.
 
-## API and MCP
+### API and MCP
 
 You can also manage annotations through the [Apitally API](/api-reference#annotations) or the [MCP server](/agents/mcp-server#tools).
 
-For example, this `curl` command [creates an annotation](/api-reference/annotations/create-annotation) for a deployment to `prod` and links it to the release notes.
+For example, this `curl` command creates an annotation for a deployment to `prod` and links it to the release notes in GitHub.
 
 ```bash
 curl --fail -H "Api-Key: $APITALLY_API_KEY" \
