@@ -4,7 +4,7 @@ sidebarTitle: MCP server
 description: Connect AI agents to Apitally, so they can analyze your API metrics, request logs, and traces, and manage your apps and alerts.
 ---
 
-The Apitally MCP server lets AI agents work with Apitally on your behalf. Agents can analyze API metrics, investigate errors using request logs and traces, and check uptime and alerts. They can also make changes, such as creating apps for new APIs and configuring alert rules, health checks, endpoints, and consumers.
+The Apitally MCP server lets AI agents work with Apitally on your behalf. Agents can analyze API metrics, investigate errors using request logs and traces, and check uptime and alerts. They can also make changes, such as creating apps for new APIs, marking deploys on charts with annotations, and configuring alert rules, health checks, endpoints, and consumers.
 
 It works with any client that supports remote [MCP](https://modelcontextprotocol.io) servers, including coding agents such as Claude Code, Codex, and Cursor, and chat apps such as Claude and ChatGPT.
 
@@ -156,6 +156,10 @@ The MCP server provides the following tools.
 | `list_write_tokens`      | List the write tokens of an app                                |
 | `create_write_token`     | Create an additional write token for an app                    |
 | `revoke_write_token`     | Revoke a write token of an app                                 |
+| `list_annotations`       | List the annotations that mark events on an app's charts       |
+| `create_annotation`      | Mark an event, such as a deploy, on an app's charts            |
+| `update_annotation`      | Update an annotation's label, timestamp, environment, or URL   |
+| `delete_annotation`      | Delete an annotation                                           |
 | `list_endpoints`         | List the endpoints of an app                                   |
 | `update_endpoint_config` | Exclude an endpoint or set its response time threshold         |
 | `list_consumers`         | List the consumers of an app                                   |
