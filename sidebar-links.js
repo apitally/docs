@@ -1,4 +1,5 @@
-// Mintlify opens sidebar pages that set `url` in a new tab, even when the URL is a page in these docs.
+// Opens the SDK links in the SDK reference sidebar (sdk-reference/links/) in the same tab.
+// They point to other pages in these docs, but Mintlify opens every sidebar `url` in a new tab.
 document.addEventListener(
   "click",
   (event) => {
