@@ -3,7 +3,7 @@ title: Annotations
 description: Mark events on your dashboard charts with labels and optional links.
 ---
 
-Annotations appear as pins on your app's charts. For example, you can add an annotation for each deployment, using the version number as the label and linking to the release notes.
+Annotations appear as pins on your app's charts. Each annotation has a label and a timestamp. You can also link to more details and specify which environment the event applies to.
 
 <img src="https://assets.apitally.io/docs/2026-12-14/annotations.webp" alt="Error rate chart with the Deploy v1.2.3 annotation open, showing the time, prod environment and Details link" className="rounded-xl border border-black/10 screenshot-shadow block dark:hidden" />
 <img src="https://assets.apitally.io/docs/2026-12-14/annotations-dark.webp" alt="Error rate chart with the Deploy v1.2.3 annotation open, showing the time, prod environment and Details link" className="rounded-xl border border-white/10 screenshot-shadow hidden dark:block" />
@@ -23,11 +23,11 @@ Team admins and owners can add, edit and delete annotations. To add one:
 
 To edit or delete an annotation, click its pin on a dashboard chart and open the three-dot menu.
 
-## Add annotations via the API
+## API and MCP
 
-You can call the [Create annotation](/api-reference/annotations/create-annotation) endpoint from your CI/CD pipeline after each deployment. The example below adds the *Deploy v1.2.3* annotation shown above.
+You can also manage annotations through the [Apitally API](/api-reference#annotations) or the [MCP server](/agents/mcp-server#tools).
 
-Set `APITALLY_API_KEY` to a [service API key](/api-reference#authentication) with *Read & write* access and replace `123` with your [app ID](/api-reference/apps/list-apps).
+For example, this `curl` command [creates an annotation](/api-reference/annotations/create-annotation) for a deployment to `prod` and links it to the release notes.
 
 ```bash
 curl --fail -H "Api-Key: $APITALLY_API_KEY" \
@@ -39,7 +39,3 @@ curl --fail -H "Api-Key: $APITALLY_API_KEY" \
   }' \
   https://api.apitally.io/v1/apps/123/annotations
 ```
-
-Only `label` is required. If you omit `timestamp`, Apitally uses the current time. If you omit `env`, the annotation applies to all environments.
-
-You can also manage annotations through the [Apitally MCP server](/agents/mcp-server#tools).
