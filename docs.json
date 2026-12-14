@@ -95,7 +95,25 @@
           {
             "product": "Overview",
             "icon": "book",
-            "pages": ["sdk-reference/overview"]
+            "pages": [
+              "sdk-reference/overview",
+              {
+                "group": "Standard SDKs",
+                "pages": [
+                  "sdk-reference/links/python",
+                  "sdk-reference/links/javascript",
+                  "sdk-reference/links/go",
+                  "sdk-reference/links/dotnet"
+                ]
+              },
+              {
+                "group": "Serverless SDKs",
+                "pages": [
+                  "sdk-reference/links/python-serverless",
+                  "sdk-reference/links/javascript-serverless"
+                ]
+              }
+            ]
           },
           {
             "product": "Python",
@@ -406,23 +424,35 @@
           "directory": "api-reference"
         },
         "icon": "brackets-curly",
-        "groups": [
+        "pages": [
+          "api-reference",
           {
-            "group": "API reference",
-            "icon": "book",
-            "pages": ["api-reference"]
-          },
-          {
-            "group": "Endpoints",
-            "icon": "brackets-curly",
+            "group": "Team & apps",
+            "icon": "layer-group",
             "pages": [
+              "GET /v1/team",
               "GET /v1/apps",
               "GET /v1/apps/{app_id}/consumers",
-              "GET /v1/apps/{app_id}/endpoints",
-              "GET /v1/apps/{app_id}/request-logs",
-              "GET /v1/apps/{app_id}/request-logs/{request_uuid}",
+              "GET /v1/apps/{app_id}/endpoints"
+            ]
+          },
+          {
+            "group": "Metrics & request logs",
+            "icon": "chart-line",
+            "pages": [
               "GET /v1/apps/{app_id}/traffic",
-              "GET /v1/team"
+              "GET /v1/apps/{app_id}/request-logs",
+              "GET /v1/apps/{app_id}/request-logs/{request_uuid}"
+            ]
+          },
+          {
+            "group": "Annotations",
+            "icon": "thumbtack",
+            "pages": [
+              "GET /v1/apps/{app_id}/annotations",
+              "POST /v1/apps/{app_id}/annotations",
+              "PATCH /v1/apps/{app_id}/annotations/{annotation_id}",
+              "DELETE /v1/apps/{app_id}/annotations/{annotation_id}"
             ]
           }
         ]
