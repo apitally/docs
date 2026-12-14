@@ -417,6 +417,10 @@
             "icon": "brackets-curly",
             "pages": [
               "GET /v1/apps",
+              "GET /v1/apps/{app_id}/annotations",
+              "POST /v1/apps/{app_id}/annotations",
+              "PATCH /v1/apps/{app_id}/annotations/{annotation_id}",
+              "DELETE /v1/apps/{app_id}/annotations/{annotation_id}",
               "GET /v1/apps/{app_id}/consumers",
               "GET /v1/apps/{app_id}/endpoints",
               "GET /v1/apps/{app_id}/request-logs",
