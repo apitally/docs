@@ -37,11 +37,18 @@ Verify every documented behavior, option, default, signature, version requiremen
 | Docs                                                  | Repo                       | Local path |
 | ----------------------------------------------------- | -------------------------- | ---------- |
 | `api-metrics/`, `api-logs-traces/`, `api-monitoring/` | `apitally/cloud` (private) | `../cloud` |
-| `api-reference.mdx`                                   | `apitally/cloud` (private) | `../cloud` |
+| `api-reference.mdx`, `api-reference/v2/`              | `apitally/cloud` (private) | `../cloud` |
 | `agents/mcp-server.mdx`                               | `apitally/cloud` (private) | `../cloud` |
 | `agents/cli-and-skill.mdx`                            | `apitally/cli`             | `../cli`   |
 
-The API reference endpoint pages are generated from https://api.apitally.io/openapi.json, which is served by `../cloud/apitally_cloud/api`.
+The API reference covers both versions of the API, which are served by `../cloud/apitally_cloud/api`:
+
+- **v2:** `api-reference/v2/` holds the hand-written pages. The endpoint pages are generated from https://api.apitally.io/v2/openapi.json, with URLs below `/api-reference/v2/`.
+- **v1:** `api-reference.mdx` is the overview page. The endpoint pages are generated from https://api.apitally.io/v1/openapi.json, with URLs below `/api-reference/`.
+
+The URL of a generated endpoint page comes from the tag and summary of the endpoint in the schema. The descriptions in the v2 schema link to the v2 pages by URL, so keep those URLs unchanged.
+
+Each v2 query endpoint is in the schema as `QUERY` and as `POST`. List only the `QUERY` operation in `docs.json`, because both would get the same URL.
 
 The MCP server is `../cloud/apitally_cloud/mcp`. Verify the client setup instructions on its page against each client's own documentation.
 

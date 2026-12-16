@@ -1,0 +1,63 @@
+---
+title: "Filters"
+---
+
+## Filters on lists
+
+A list takes its filters as query parameters. Each filter has the name of the field it filters.
+
+```http
+GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
+```
+
+- An item must match every filter.
+- To pass several values for one filter, repeat the parameter. An item matches the filter if it matches any of the values.
+- A text filter ignores case, and `*` matches any characters.
+- A filter that names something the app does not have, such as an unknown environment, returns an empty list.
+
+## Filters in queries
+
+The three [query endpoints](/api-reference/v2/queries) take up to 20 filters in the `filters` list of the request body. A row must match every filter.
+
+```json
+{
+  "filters": [
+    { "field": "status_code", "op": "gte", "value": 500 },
+    { "field": "method", "op": "in", "value": ["POST", "PUT"] },
+    { "field": "request_headers", "key": "User-Agent", "op": "contains", "value": "python" }
+  ]
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `field` | The field to filter on. Each query endpoint lists its fields with their types. |
+| `op` | The operator. The default is `eq`. |
+| `value` | The value to compare with. A list for `in` and `not_in`. Left out for `exists`, `not_exists`, `is_null` and `is_not_null`. |
+| `key` | Selects the value inside a field that holds several: the header name, the attribute name, or a JSONPath into a JSON body, such as `$.items[*].sku`. Required for these fields. |
+
+### Operators
+
+| Operator | A row matches if the value |
+| --- | --- |
+| `eq`, `neq` | Is equal, or not equal, to `value`. |
+| `gt`, `gte`, `lt`, `lte` | Is greater than, at least, less than, or at most `value`. |
+| `in`, `not_in` | Is one, or none, of the values in the list. |
+| `like`, `not_like` | Matches, or does not match, a pattern in which `%` stands for any characters. |
+| `ilike`, `not_ilike` | The same as `like` and `not_like`, ignoring case. |
+| `contains`, `not_contains` | Contains, or does not contain, `value` as text, ignoring case. |
+| `exists`, `not_exists` | Exists, or does not exist, under `key`. |
+| `is_null`, `is_not_null` | Is, or is not, `null`. |
+
+### Operators by field type
+
+| Type | Operators |
+| --- | --- |
+| Text | `eq`, `neq`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `contains`, `not_contains` |
+| Number | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `not_in` |
+| Timestamp | `eq`, `neq`, `gt`, `gte`, `lt`, `lte` |
+| ID, fixed value, true or false | `eq`, `neq`, `in`, `not_in` |
+| Headers | The operators for text, and `exists`, `not_exists` |
+| Attributes, events, JSON body | `exists`, `not_exists`, `is_null`, `is_not_null`, and the operators for the type of `value`: text, number, or true or false |
+
+A field that can be `null` also takes `is_null` and `is_not_null`.

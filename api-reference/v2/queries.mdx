@@ -1,0 +1,83 @@
+---
+title: "Queries"
+---
+
+Three endpoints return data that you select with a request body:
+
+| Endpoint | Returns |
+| --- | --- |
+| [Query metrics](/api-reference/v2/metrics/query-metrics) | Request metrics in total, per group or per interval. |
+| [Query request logs](/api-reference/v2/request-logs/query-request-logs) | Logged requests. |
+| [Query spans](/api-reference/v2/spans/query-spans) | Spans of traces. |
+
+They use the HTTP method `QUERY`, which is for requests that read data and have a body. If your HTTP client cannot send `QUERY`, send the same request with `POST`. Both work the same way.
+
+## Example
+
+The server errors of the last 24 hours:
+
+```http
+QUERY /v2/apps/123/request-logs
+Content-Type: application/json
+
+{
+  "since": "PT24H",
+  "fields": ["path", "status_code", "response_time_ms"],
+  "filters": [{ "field": "status_code", "op": "gte", "value": 500 }],
+  "limit": 1
+}
+```
+
+```json
+{
+  "data": [
+    {
+      "timestamp": "2026-12-16T08:57:04.079Z",
+      "request_uuid": "6aa45b84-35a3-4fb9-b5ae-30f514babdcd",
+      "trace_id": "e251e75f07d36cc0d93186861bfc2109",
+      "method": "POST",
+      "url": "https://api.example.com/orders",
+      "path": "/orders",
+      "status_code": 500,
+      "response_time_ms": 185
+    }
+  ],
+  "next_token": "c2luY2U9MjAyNi0xMi0xNVQwOSUzQTAwJTNBMDAlMkIwMCUzQTAwJnVudGlsPTIwMjYtMTItMTZUMDklM0EwMCUzQTAwJTJCMDAlM0EwMCZ0aW1lc3RhbXA9MjAyNi0xMi0xNlQwOCUzQTU3JTNBMDQuMDc5WiZyZXF1ZXN0X3V1aWQ9NmFhNDViODQtMzVhMy00ZmI5LWI1YWUtMzBmNTE0YmFiZGNk",
+  "since": "2026-12-15T09:00:00Z",
+  "until": "2026-12-16T09:00:00Z"
+}
+```
+
+## Request body
+
+| Field | Description |
+| --- | --- |
+| `since`, `until` | The [time range](/api-reference/v2/time-ranges). |
+| `fields` | The fields to return, for request logs and spans. Query metrics takes `metrics` and `group_by` in their place. |
+| `filters` | The [filters](/api-reference/v2/filters) that a row must match. |
+| `sort_by` | The field to sort by and the direction. |
+| `limit` | The highest number of rows to return. |
+| `next_token` | The token for the next [page](/api-reference/v2/pagination). |
+
+## Response formats
+
+The `Accept` header selects the format of the response:
+
+| `Accept` header | Response | `limit` |
+| --- | --- | --- |
+| `application/json`, any other type, or no header | One page of rows in `data`, with `next_token`, `since` and `until`. | Default 100, maximum 1,000 |
+| `application/x-ndjson` | A stream with one row per line, each a JSON object. | Default and maximum 1,000,000 |
+| `application/vnd.apache.arrow.stream` | A stream in Arrow format. | Default and maximum 1,000,000 |
+
+A row is the same in a page of JSON and in NDJSON.
+
+## Streams
+
+- A stream has no pages. It takes no `next_token` and returns none.
+- A stream that returns exactly `limit` rows may be incomplete. To get the remaining rows, request a narrower time range.
+- If an error occurs after the first row was sent, the connection closes before the response is complete.
+- Streams have a stricter [rate limit](/api-reference/v2/rate-limits).
+
+## Limits
+
+A query that runs longer than 30 seconds or needs too much memory returns status code 400 with the error code `query_limit_exceeded`. Use a shorter time range or more specific filters.

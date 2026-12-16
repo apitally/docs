@@ -1,0 +1,32 @@
+---
+title: "Authentication"
+---
+
+Send your API key in the `Authorization` header of every request:
+
+```http
+Authorization: Bearer <API key>
+```
+
+You create API keys in the Apitally dashboard under *Settings > API keys*. An API key belongs to one team and gives access to all apps of that team.
+
+## Scopes
+
+An API key has one of two scopes:
+
+| Scope | Allows |
+| --- | --- |
+| Read-only | Every `GET` request, and the three [query endpoints](/api-reference/v2/queries). |
+| Read & write | Everything, including requests that create, update or delete. |
+
+A personal API key can only make changes while its user is an owner or admin of the team. A service API key has no such condition.
+
+One exception: muting and unmuting an alert rule, a liveness check or a health check needs the read & write scope, and works for a user with any role.
+
+## Errors
+
+| Status code | Error code | When |
+| --- | --- | --- |
+| 401 | `invalid_api_key` | The API key is missing, unknown or disabled, or its user has left the team. |
+| 403 | `write_scope_required` | The request makes a change with a read-only API key. |
+| 403 | `admin_role_required` | The request makes a change with a personal API key whose user is a member of the team. |

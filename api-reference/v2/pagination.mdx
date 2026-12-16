@@ -1,0 +1,58 @@
+---
+title: "Pagination"
+---
+
+A paginated list returns one page of items in `data`, and a `next_token` for the next page.
+
+- `limit` sets the number of items per page. The default is 100 and the maximum is 1,000.
+- To get the next page, send the same request again with the `next_token` from the response.
+- On the last page, `next_token` is `null`.
+
+## Example
+
+Request the first page:
+
+```http
+GET /v2/apps/123/consumer-groups?limit=2
+```
+
+```json
+{
+  "data": [
+    { "id": 31, "name": "Enterprise", "consumers": 12 },
+    { "id": 29, "name": "Free", "consumers": 847 }
+  ],
+  "next_token": "b2Zmc2V0PTI="
+}
+```
+
+Request the next page with the token:
+
+```http
+GET /v2/apps/123/consumer-groups?limit=2&next_token=b2Zmc2V0PTI=
+```
+
+```json
+{
+  "data": [
+    { "id": 30, "name": "Pro", "consumers": 96 }
+  ],
+  "next_token": null
+}
+```
+
+`next_token` is `null`, so this is the last page.
+
+## Time ranges
+
+A `next_token` keeps the [time range](/api-reference/v2/time-ranges) of the first page. A duration such as `since=PT24H` therefore covers the same 24 hours on every page.
+
+## Queries
+
+The three [query endpoints](/api-reference/v2/queries) take `limit` and `next_token` in the request body. To get the next page, send the same body again with `next_token` added.
+
+A query response in NDJSON or Arrow format is a stream and has no `next_token`. It returns up to 1,000,000 rows in one response. To get the rows beyond that, request a narrower time range.
+
+## Lists without pagination
+
+The lists of apps, environments, write tokens and alert rules, and the uptime of an app, are always returned in full. They take no `limit` and return no `next_token`.

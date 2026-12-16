@@ -1,0 +1,28 @@
+---
+title: "Introduction"
+---
+
+The Apitally API gives you access to the data that Apitally collects for your apps: metrics, request logs, spans, uptime and resource usage. It also lets you manage apps, environments, write tokens, consumers, annotations and alert rules.
+
+- The base URL is `https://api.apitally.io/v2`.
+- Every request needs an [API key](/api-reference/v2/authentication).
+- Request and response bodies are JSON. The three [query endpoints](/api-reference/v2/queries) can also return NDJSON or Arrow.
+
+## First request
+
+List the apps of your team:
+
+```bash
+curl https://api.apitally.io/v2/apps \
+  --header "Authorization: Bearer $APITALLY_API_KEY"
+```
+
+Each app in the response has an `id`. Most endpoints take it in the URL as `app_id`.
+
+## Versions
+
+The API has two versions. These pages document v2, whose endpoints start with `/v2`. The endpoints that start with `/v1` are documented under [API v1](/api-reference).
+
+## Agents
+
+To give a coding agent access to Apitally, use the [CLI](/agents/cli-and-skill) or the [MCP server](/agents/mcp-server).
