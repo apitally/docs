@@ -29,7 +29,7 @@ After submitting, you will see tailored setup instructions for your app. These i
   The **write token** (`apt_...`) provided in the setup instructions uniquely identifies your app for the purpose of data ingestion only. It does not grant any kind of read access to your data.
 </Note>
 
-## Install the SDK
+## Set up SDK
 
 Install the Apitally SDK with the `django` extra as a dependency in your project.
 
@@ -47,9 +47,7 @@ poetry add "apitally[django]"
 ```
 </CodeGroup>
 
-## Initialize Apitally
-
-Call `apitally.init` with the write token and other [configuration options](/sdk-reference/python/v1/configuration) at the end of your Django settings file, after `MIDDLEWARE` is defined.
+Then call `apitally.init` with the write token and other [configuration options](/sdk-reference/python/v1/configuration) at the end of your Django settings file, after `MIDDLEWARE` is defined.
 
 ```python settings.py {8-11}
 import apitally

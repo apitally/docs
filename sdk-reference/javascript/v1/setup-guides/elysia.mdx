@@ -30,7 +30,7 @@ After submitting, you will see tailored setup instructions for your app. These i
   The **write token** (`apt_...`) provided in the setup instructions uniquely identifies your app for the purpose of data ingestion only. It does not grant any kind of read access to your data.
 </Note>
 
-## Install the SDK
+## Set up SDK
 
 Install the Apitally SDK as a dependency in your project.
 
@@ -54,9 +54,7 @@ pnpm add apitally
 
 For Node.js, also install Elysia's `@elysiajs/node` adapter.
 
-## Initialize Apitally
-
-Register `apitallyPlugin` with the write token and other [configuration options](/sdk-reference/javascript/v1/configuration) immediately after creating the app, before registering routes or plugins that add routes.
+Then register `apitallyPlugin` with the write token and other [configuration options](/sdk-reference/javascript/v1/configuration) immediately after creating the app, before registering routes or plugins that add routes.
 
 <CodeGroup>
 ```javascript Bun {5-8}
