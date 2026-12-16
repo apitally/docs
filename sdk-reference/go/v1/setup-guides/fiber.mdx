@@ -30,7 +30,7 @@ After submitting, you will see tailored setup instructions for your app. These i
   The **write token** (`apt_...`) provided in the setup instructions uniquely identifies your app for the purpose of data ingestion only. It does not grant any kind of read access to your data.
 </Note>
 
-## Install the SDK
+## Set up SDK
 
 Install the Apitally SDK as a dependency in your project.
 
@@ -44,9 +44,7 @@ go get github.com/apitally/apitally-go/fiber-v2
 ```
 </CodeGroup>
 
-## Initialize Apitally
-
-Call `apitally.Init` with your Fiber app and a configuration containing the write token and [other configuration options](/sdk-reference/go/v1/configuration) immediately after adding the `recover` middleware, before registering other middleware and routes.
+Then call `apitally.Init` with your Fiber app and a configuration containing the write token and [other configuration options](/sdk-reference/go/v1/configuration) immediately after adding the `recover` middleware, before registering other middleware and routes.
 
 <CodeGroup>
 ```go Fiber v3 {5,12-15}
