@@ -2,7 +2,7 @@
 title: "Time ranges"
 ---
 
-A time range starts at `since` and ends at `until`. `since` is part of the time range and `until` is not. `until` defaults to now.
+A time range starts at `since` and ends at `until`. `since` is inclusive and `until` is exclusive. `until` defaults to now.
 
 Both take one of two forms:
 
@@ -58,6 +58,6 @@ A `since` that is older than the stored data returns the data that exists. Two e
 Query metrics and List resource usage split the time range into intervals with `interval`, for example `PT1H` or `P1D`. List resource usage requires `interval`. On Query metrics it is optional, and without it a row covers the whole time range.
 
 - Each row has the bounds of its interval in `period_start` and `period_end`.
-- Intervals follow the clock. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
+- Intervals are aligned to the clock, for example to full hours for `PT1H`. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
 - An interval without data has no row.
 - `timezone` sets where intervals begin and end. It is an IANA time zone name and defaults to `UTC`. With `"interval": "P1D"` and `"timezone": "Europe/Berlin"`, every interval is one day in Berlin.

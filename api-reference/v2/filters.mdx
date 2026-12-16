@@ -12,7 +12,7 @@ GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
 
 - An item must match every filter.
 - To pass several values for one filter, repeat the parameter. An item matches the filter if it matches any of the values.
-- A text filter ignores case, and `*` matches any characters.
+- A string filter is case-insensitive, and `*` is a wildcard for any characters.
 - A filter that names something the app does not have, such as an unknown environment, returns an empty list.
 
 ## Filters in queries
@@ -43,9 +43,9 @@ The three [query endpoints](/api-reference/v2/queries) take up to 20 filters in 
 | `eq`, `neq` | Is equal, or not equal, to `value`. |
 | `gt`, `gte`, `lt`, `lte` | Is greater than, at least, less than, or at most `value`. |
 | `in`, `not_in` | Is one, or none, of the values in the list. |
-| `like`, `not_like` | Matches, or does not match, a pattern in which `%` stands for any characters. |
-| `ilike`, `not_ilike` | The same as `like` and `not_like`, ignoring case. |
-| `contains`, `not_contains` | Contains, or does not contain, `value` as text, ignoring case. |
+| `like`, `not_like` | Matches, or does not match, a pattern in which `%` is a wildcard for any characters. |
+| `ilike`, `not_ilike` | The case-insensitive forms of `like` and `not_like`. |
+| `contains`, `not_contains` | Contains, or does not contain, `value` as a substring, case-insensitive. |
 | `exists`, `not_exists` | Exists, or does not exist, under `key`. |
 | `is_null`, `is_not_null` | Is, or is not, `null`. |
 
@@ -53,11 +53,11 @@ The three [query endpoints](/api-reference/v2/queries) take up to 20 filters in 
 
 | Type | Operators |
 | --- | --- |
-| Text | `eq`, `neq`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `contains`, `not_contains` |
-| Number | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `not_in` |
+| String | `eq`, `neq`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `contains`, `not_contains` |
+| Integer | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `not_in` |
 | Timestamp | `eq`, `neq`, `gt`, `gte`, `lt`, `lte` |
-| ID, fixed value, true or false | `eq`, `neq`, `in`, `not_in` |
-| Headers | The operators for text, and `exists`, `not_exists` |
-| Attributes, events, JSON body | `exists`, `not_exists`, `is_null`, `is_not_null`, and the operators for the type of `value`: text, number, or true or false |
+| ID, enum, boolean | `eq`, `neq`, `in`, `not_in` |
+| Headers | The operators for strings, and `exists`, `not_exists` |
+| Attributes, events, JSON | `exists`, `not_exists`, `is_null`, `is_not_null`, and the operators for the type of `value`: string, number or boolean |
 
 A field that can be `null` also takes `is_null` and `is_not_null`.
