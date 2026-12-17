@@ -7,6 +7,7 @@ Endpoints that list many items return them in pages. A response has one page of 
 - Set the number of items per page with `limit`. The default is 100 and the maximum is 1,000.
 - To get the next page, send the same request again with the `next_token` from the response.
 - On the last page, `next_token` is `null`.
+- Every page uses the [time range](/api-reference/v2/time-ranges) of the first page, so a duration such as `since=PT24H` covers the same 24 hours on every page.
 
 ## Example
 
@@ -42,7 +43,3 @@ GET /v2/apps/123/consumer-groups?limit=2&next_token=b2Zmc2V0PTI=
 ```
 
 `next_token` is `null`, so this is the last page.
-
-## Time ranges
-
-Every page uses the [time range](/api-reference/v2/time-ranges) of the first page. A duration such as `since=PT24H` therefore covers the same 24 hours on every page.
