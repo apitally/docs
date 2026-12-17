@@ -439,7 +439,6 @@
                   "api-reference/v2/pagination",
                   "api-reference/v2/time-ranges",
                   "api-reference/v2/filters",
-                  "api-reference/v2/queries",
                   "api-reference/v2/rate-limits"
                 ]
               },
