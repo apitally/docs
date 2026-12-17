@@ -571,22 +571,31 @@
                 ]
               },
               {
-                "group": "Team & apps",
+                "group": "Team",
+                "icon": "users",
+                "pages": [
+                  "GET /v1/team"
+                ]
+              },
+              {
+                "group": "Apps",
                 "icon": "layer-group",
                 "pages": [
-                  "GET /v1/team",
-                  "GET /v1/apps",
-                  "GET /v1/apps/{app_id}/consumers",
+                  "GET /v1/apps"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "icon": "route",
+                "pages": [
                   "GET /v1/apps/{app_id}/endpoints"
                 ]
               },
               {
-                "group": "Metrics & request logs",
-                "icon": "chart-line",
+                "group": "Consumers",
+                "icon": "fingerprint",
                 "pages": [
-                  "GET /v1/apps/{app_id}/traffic",
-                  "GET /v1/apps/{app_id}/request-logs",
-                  "GET /v1/apps/{app_id}/request-logs/{request_uuid}"
+                  "GET /v1/apps/{app_id}/consumers"
                 ]
               },
               {
@@ -597,6 +606,21 @@
                   "POST /v1/apps/{app_id}/annotations",
                   "PATCH /v1/apps/{app_id}/annotations/{annotation_id}",
                   "DELETE /v1/apps/{app_id}/annotations/{annotation_id}"
+                ]
+              },
+              {
+                "group": "Metrics",
+                "icon": "chart-simple",
+                "pages": [
+                  "GET /v1/apps/{app_id}/traffic"
+                ]
+              },
+              {
+                "group": "Request logs",
+                "icon": "scroll",
+                "pages": [
+                  "GET /v1/apps/{app_id}/request-logs",
+                  "GET /v1/apps/{app_id}/request-logs/{request_uuid}"
                 ]
               }
             ]
