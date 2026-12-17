@@ -8,7 +8,7 @@ Requests for a stream in NDJSON or Arrow format have an additional limit of 2 re
 
 ## Response headers
 
-Each response has headers that describe a rate limit. If two limits apply, they describe the one that is closer to being reached. Responses with the error code `not_found`, `method_not_allowed` or `internal_error` do not have them.
+Each response has headers that describe a rate limit. If two limits apply, they describe the one that is closer to being reached.
 
 | Header | Content |
 | --- | --- |
@@ -18,4 +18,4 @@ Each response has headers that describe a rate limit. If two limits apply, they 
 
 ## When a limit is reached
 
-The response has status code 429 and the error code `rate_limit_exceeded`. Its `Retry-After` header has the number of seconds to wait before the next request.
+The response has status code 429 and the error code `rate_limit_exceeded`. Wait for the number of seconds in its `Retry-After` header before you send the next request.
