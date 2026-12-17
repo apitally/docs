@@ -80,3 +80,8 @@ header a:has(> .nav-logo) {
     min-width: 0;
   }
 }
+
+td code,
+th code {
+  white-space: nowrap;
+}
