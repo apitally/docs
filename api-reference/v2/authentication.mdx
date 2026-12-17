@@ -21,10 +21,4 @@ An API key has one of two scopes:
 
 A personal API key can only make changes while its user is an owner or admin of the team, unless the endpoint states an exception. A service API key has no such condition.
 
-## Errors
-
-| Status code | Error code | When |
-| --- | --- | --- |
-| 401 | `invalid_api_key` | The API key is missing, unknown or disabled, or its user has left the team. |
-| 403 | `write_scope_required` | The request makes a change with a read-only API key. |
-| 403 | `admin_role_required` | The request makes a change with a personal API key whose user is a member of the team. |
+A request without a valid API key, or one that its API key does not allow, returns an [error](/api-reference/v2/errors#error-codes) with status code 401 or 403.
