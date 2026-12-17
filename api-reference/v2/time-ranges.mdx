@@ -6,10 +6,8 @@ A time range starts at `since` and ends at `until`. `since` is inclusive and `un
 
 Both have one of two forms:
 
-| Form | Examples |
-| --- | --- |
-| A timestamp in ISO 8601 format | `2026-12-01T00:00:00Z`, `2026-12-01T02:00:00+02:00` |
-| A duration in ISO 8601 format, counted back from now | `PT30M` (30 minutes), `PT24H` (24 hours), `P7D` (7 days), `P2W` (2 weeks), `P1M` (30 days) |
+- A timestamp in ISO 8601 format, such as `2026-12-01T00:00:00Z` or `2026-12-01T02:00:00+02:00`.
+- A duration in ISO 8601 format, counted back from now, such as `PT30M` (30 minutes), `PT24H` (24 hours), `P7D` (7 days), `P2W` (2 weeks) or `P1M` (30 days).
 
 `since` must be in the past and earlier than `until`.
 
@@ -48,5 +46,5 @@ Some endpoints return one row per interval. `interval` is the length of the inte
 
 - Each row has the start and end of its interval in `period_start` and `period_end`.
 - Intervals are aligned to the clock, for example to full hours for `PT1H`. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
-- The response has no row for an interval without data.
+- Intervals without data are left out of the response.
 - `timezone` is the time zone in which intervals begin and end, as an IANA time zone name. It defaults to `UTC`. With `"interval": "P1D"` and `"timezone": "Europe/Berlin"`, every interval is one calendar day in Berlin.

@@ -10,11 +10,9 @@ Requests for a stream in NDJSON or Arrow format have an additional limit of 2 re
 
 Each response has headers that describe a rate limit. If two limits apply, they describe the one that is closer to being reached.
 
-| Header | Content |
-| --- | --- |
-| `X-RateLimit-Limit` | Number of requests that the limit allows. |
-| `X-RateLimit-Remaining` | Number of requests that remain before the limit is reached. |
-| `X-RateLimit-Reset` | Time at which the limit resets, as a Unix timestamp. |
+- `X-RateLimit-Limit`: Number of requests that the limit allows.
+- `X-RateLimit-Remaining`: Number of requests that remain before the limit is reached.
+- `X-RateLimit-Reset`: Time at which the limit resets, as a Unix timestamp.
 
 ## When a limit is reached
 
