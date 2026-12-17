@@ -41,9 +41,17 @@ The response includes the time range as timestamps:
 
 ## Intervals and time zones
 
-Some endpoints return one row per interval. `interval` is the length of the intervals, as a duration such as `PT1H` or `P1D`.
+Endpoints that return a time series split the time range into intervals and return one row per interval. They have two parameters for this:
+
+- `interval` is the length of the intervals, as a duration such as `PT1H` or `P1D`.
+- `timezone` is the time zone in which intervals begin and end, as an IANA time zone name. The default is `UTC`.
+
+One row per day in Berlin, for the last 7 days:
+
+```http
+GET /v2/apps/123/resource-usage?since=P7D&interval=P1D&timezone=Europe/Berlin
+```
 
 - Each row has the start and end of its interval in `period_start` and `period_end`.
 - Intervals are aligned to the clock, for example to full hours for `PT1H`. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
 - Intervals without data are left out of the response.
-- `timezone` is the time zone in which intervals begin and end, as an IANA time zone name. It defaults to `UTC`. With `"interval": "P1D"` and `"timezone": "Europe/Berlin"`, every interval is one calendar day in Berlin.
