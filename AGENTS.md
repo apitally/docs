@@ -37,14 +37,14 @@ Verify every documented behavior, option, default, signature, version requiremen
 | Docs                                                  | Repo                       | Local path |
 | ----------------------------------------------------- | -------------------------- | ---------- |
 | `api-metrics/`, `api-logs-traces/`, `api-monitoring/` | `apitally/cloud` (private) | `../cloud` |
-| `api-reference.mdx`, `api-reference/v2/`              | `apitally/cloud` (private) | `../cloud` |
+| `api-reference/`                                      | `apitally/cloud` (private) | `../cloud` |
 | `agents/mcp-server.mdx`                               | `apitally/cloud` (private) | `../cloud` |
 | `agents/cli-and-skill.mdx`                            | `apitally/cli`             | `../cli`   |
 
 The API reference covers both versions of the API, which are served by `../cloud/apitally_cloud/api`:
 
 - **v2:** `api-reference/v2/` holds the hand-written pages. The endpoint pages are generated from https://api.apitally.io/v2/openapi.json, with URLs below `/api-reference/v2/`.
-- **v1:** `api-reference.mdx` is the overview page. The endpoint pages are generated from https://api.apitally.io/v1/openapi.json, with URLs below `/api-reference/`.
+- **v1:** `api-reference/v1/introduction.mdx` is the only hand-written page. The endpoint pages are generated from https://api.apitally.io/v1/openapi.json, with URLs below `/api-reference/v1/`.
 
 The URL of a generated endpoint page comes from the tag and summary of the endpoint in the schema. The descriptions in the v2 schema link to the v2 pages by URL, so keep those URLs unchanged.
 
