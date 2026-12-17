@@ -4,7 +4,7 @@ title: "Queries"
 
 Three endpoints return data that you select with a request body: [Query metrics](/api-reference/v2/metrics/query-metrics), [Query request logs](/api-reference/v2/request-logs/query-request-logs) and [Query spans](/api-reference/v2/spans/query-spans).
 
-They use the HTTP method `QUERY`, which is safe and idempotent like `GET` and has a request body. If your HTTP client cannot send `QUERY`, send the same request with `POST`. Both work the same way.
+Send these requests with the HTTP method `QUERY`. Like `GET`, it is for requests that only read data, but it allows a request body. If your HTTP client cannot send `QUERY`, use `POST` instead. The response is the same.
 
 ## Example
 
@@ -54,11 +54,11 @@ The three endpoints share these fields:
 | `limit` | The maximum number of rows to return. |
 | `next_token` | The token for the next [page](/api-reference/v2/pagination). |
 
-Each endpoint has its own fields that select what a row holds.
+Each endpoint has more fields, which set what a row contains.
 
 ## Response formats
 
-The `Accept` header selects the format of the response:
+Choose the format of the response with the `Accept` header:
 
 | `Accept` header | Response | `limit` |
 | --- | --- | --- |
@@ -66,15 +66,15 @@ The `Accept` header selects the format of the response:
 | `application/x-ndjson` | A stream with one row per line, each a JSON object. | Default and maximum 1,000,000 |
 | `application/vnd.apache.arrow.stream` | A stream in Arrow format. | Default and maximum 1,000,000 |
 
-A row is the same in a page of JSON and in NDJSON.
+A row has the same fields and values in JSON and in NDJSON.
 
 ## Streams
 
-- A stream has no pages. It takes no `next_token` and returns none.
-- A stream that returns exactly `limit` rows may be incomplete. To get the remaining rows, request a narrower time range.
+- A stream has no pages. The request cannot have a `next_token`, and the response has none.
+- A stream with exactly `limit` rows may be incomplete. To get the remaining rows, request a narrower time range.
 - If an error occurs after the first row was sent, the connection closes before the response is complete.
-- Streams have a stricter [rate limit](/api-reference/v2/rate-limits).
+- Requests for a stream have a stricter [rate limit](/api-reference/v2/rate-limits).
 
 ## Limits
 
-A query that runs longer than 30 seconds or needs too much memory returns status code 400 with the error code `query_limit_exceeded`. Use a shorter time range or more specific filters.
+A query fails if it runs longer than 30 seconds or needs too much memory. The response then has status code 400 and the error code `query_limit_exceeded`. Use a shorter time range or more specific filters.

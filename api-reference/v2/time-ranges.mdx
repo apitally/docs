@@ -4,14 +4,14 @@ title: "Time ranges"
 
 A time range starts at `since` and ends at `until`. `since` is inclusive and `until` is exclusive. `until` defaults to now.
 
-Both take one of two forms:
+Both have one of two forms:
 
 | Form | Examples |
 | --- | --- |
 | A timestamp in ISO 8601 format | `2026-12-01T00:00:00Z`, `2026-12-01T02:00:00+02:00` |
 | A duration in ISO 8601 format, counted back from now | `PT30M` (30 minutes), `PT24H` (24 hours), `P7D` (7 days), `P2W` (2 weeks), `P1M` (30 days) |
 
-`since` must be in the past and earlier than `until`. A `since` that is older than the stored data returns the data that exists, unless the endpoint states a limit.
+`since` must be in the past and earlier than `until`. Unless the endpoint sets a limit for `since`, a time range can start before the oldest stored data. The response then has the data that exists.
 
 ## Example
 
@@ -27,7 +27,7 @@ The 7 days before that:
 GET /v2/apps/123/uptime?since=P14D&until=P7D
 ```
 
-Next to `data`, the response holds the time range that the request ran with:
+Next to `data`, the response has the time range as timestamps:
 
 ```json
 {
@@ -44,9 +44,9 @@ Next to `data`, the response holds the time range that the request ran with:
 
 ## Intervals and time zones
 
-An endpoint that returns rows per interval splits the time range with `interval`, for example `PT1H` or `P1D`.
+Some endpoints return one row per interval. `interval` is the length of the intervals, as a duration such as `PT1H` or `P1D`.
 
-- Each row has the bounds of its interval in `period_start` and `period_end`.
+- Each row has the start and end of its interval in `period_start` and `period_end`.
 - Intervals are aligned to the clock, for example to full hours for `PT1H`. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
-- An interval without data has no row.
-- `timezone` sets where intervals begin and end. It is an IANA time zone name and defaults to `UTC`. With `"interval": "P1D"` and `"timezone": "Europe/Berlin"`, every interval is one day in Berlin.
+- The response has no row for an interval without data.
+- `timezone` is the time zone in which intervals begin and end, as an IANA time zone name. It defaults to `UTC`. With `"interval": "P1D"` and `"timezone": "Europe/Berlin"`, every interval is one calendar day in Berlin.

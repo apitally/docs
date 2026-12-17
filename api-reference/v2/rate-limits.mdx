@@ -2,13 +2,13 @@
 title: "Rate limits"
 ---
 
-Each API key can send 100 requests per minute.
+You can send 100 requests per minute with each API key.
 
 A request to a [query endpoint](/api-reference/v2/queries) for a stream in NDJSON or Arrow format also counts against a second limit of 2 requests per second and 30 requests per minute.
 
 ## Response headers
 
-Responses have three headers, which describe the limit that the API key is closest to reaching. Responses with the error code `not_found`, `method_not_allowed` or `internal_error` do not have them.
+Each response has three headers that describe a rate limit. If two limits apply, they describe the one that is closer to being reached. Responses with the error code `not_found`, `method_not_allowed` or `internal_error` do not have them.
 
 | Header | Content |
 | --- | --- |
@@ -18,4 +18,4 @@ Responses have three headers, which describe the limit that the API key is close
 
 ## When a limit is reached
 
-The request returns status code 429 with the error code `rate_limit_exceeded`. The `Retry-After` header holds the number of seconds to wait before the next request.
+The response has status code 429 and the error code `rate_limit_exceeded`. Its `Retry-After` header has the number of seconds to wait before the next request.

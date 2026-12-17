@@ -16,9 +16,9 @@ An API key has one of two scopes:
 
 | Scope | Allows |
 | --- | --- |
-| Read-only | Every `GET` request, and the three [query endpoints](/api-reference/v2/queries). |
-| Read & write | Everything, including requests that create, update or delete. |
+| Read-only | Requests that read data: every `GET` request, and requests to the three [query endpoints](/api-reference/v2/queries). |
+| Read & write | Every request, including those that create, update or delete. |
 
-A personal API key can only make changes while its user is an owner or admin of the team, unless the endpoint states an exception. A service API key has no such condition.
+A personal API key belongs to a user. It allows changes only while that user is an owner or admin of the team, unless the endpoint states an exception. A service API key belongs to no user and has no such condition.
 
-A request without a valid API key, or one that its API key does not allow, returns an [error](/api-reference/v2/errors#error-codes) with status code 401 or 403.
+If the API key is missing or invalid, or does not allow the request, the API returns an [error](/api-reference/v2/errors#error-codes) with status code 401 or 403.

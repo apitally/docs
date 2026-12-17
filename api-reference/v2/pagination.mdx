@@ -2,9 +2,9 @@
 title: "Pagination"
 ---
 
-A paginated list returns one page of items in `data`, and a `next_token` for the next page.
+Endpoints that list many items return them in pages. A response has one page of items in `data`, and a `next_token` for the next page.
 
-- `limit` sets the number of items per page. The default is 100 and the maximum is 1,000.
+- Set the number of items per page with `limit`. The default is 100 and the maximum is 1,000.
 - To get the next page, send the same request again with the `next_token` from the response.
 - On the last page, `next_token` is `null`.
 
@@ -45,4 +45,4 @@ GET /v2/apps/123/consumer-groups?limit=2&next_token=b2Zmc2V0PTI=
 
 ## Time ranges
 
-A `next_token` keeps the [time range](/api-reference/v2/time-ranges) of the first page. A duration such as `since=PT24H` therefore covers the same 24 hours on every page.
+The [time range](/api-reference/v2/time-ranges) of the first page also applies to the pages that follow it. A duration such as `since=PT24H` therefore covers the same 24 hours on every page.
