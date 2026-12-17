@@ -444,10 +444,16 @@
                 ]
               },
               {
-                "group": "Team & apps",
+                "group": "Team",
+                "icon": "users",
+                "pages": [
+                  "GET /v2/team"
+                ]
+              },
+              {
+                "group": "Apps",
                 "icon": "layer-group",
                 "pages": [
-                  "GET /v2/team",
                   "GET /v2/apps",
                   "POST /v2/apps",
                   "GET /v2/apps/{app_id}",
@@ -455,50 +461,38 @@
                 ]
               },
               {
-                "group": "Environments & write tokens",
-                "icon": "key",
+                "group": "Environments",
+                "icon": "server",
                 "pages": [
                   "GET /v2/apps/{app_id}/envs",
                   "GET /v2/apps/{app_id}/envs/{env}",
-                  "PATCH /v2/apps/{app_id}/envs/{env}",
+                  "PATCH /v2/apps/{app_id}/envs/{env}"
+                ]
+              },
+              {
+                "group": "Write tokens",
+                "icon": "key",
+                "pages": [
                   "GET /v2/apps/{app_id}/write-tokens",
                   "POST /v2/apps/{app_id}/write-tokens",
                   "DELETE /v2/apps/{app_id}/write-tokens/{write_token_id}"
                 ]
               },
               {
-                "group": "Endpoints & consumers",
-                "icon": "users",
+                "group": "Endpoints",
+                "icon": "route",
                 "pages": [
-                  "GET /v2/apps/{app_id}/endpoints",
+                  "GET /v2/apps/{app_id}/endpoints"
+                ]
+              },
+              {
+                "group": "Consumers",
+                "icon": "fingerprint",
+                "pages": [
                   "GET /v2/apps/{app_id}/consumers",
                   "GET /v2/apps/{app_id}/consumers/{consumer_id}",
                   "PATCH /v2/apps/{app_id}/consumers/{consumer_id}",
                   "GET /v2/apps/{app_id}/consumer-groups"
-                ]
-              },
-              {
-                "group": "Metrics, logs & traces",
-                "icon": "chart-line",
-                "pages": [
-                  "QUERY /v2/apps/{app_id}/metrics",
-                  "GET /v2/apps/{app_id}/resource-usage",
-                  "QUERY /v2/apps/{app_id}/request-logs",
-                  "GET /v2/apps/{app_id}/request-logs/{request_uuid}",
-                  "QUERY /v2/apps/{app_id}/spans"
-                ]
-              },
-              {
-                "group": "Uptime & alerts",
-                "icon": "bell",
-                "pages": [
-                  "GET /v2/apps/{app_id}/uptime",
-                  "GET /v2/apps/{app_id}/alert-rules",
-                  "POST /v2/apps/{app_id}/alert-rules",
-                  "GET /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "PATCH /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "DELETE /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "GET /v2/apps/{app_id}/alerts"
                 ]
               },
               {
@@ -510,6 +504,54 @@
                   "GET /v2/apps/{app_id}/annotations/{annotation_id}",
                   "PATCH /v2/apps/{app_id}/annotations/{annotation_id}",
                   "DELETE /v2/apps/{app_id}/annotations/{annotation_id}"
+                ]
+              },
+              {
+                "group": "Alerts",
+                "icon": "bell",
+                "pages": [
+                  "GET /v2/apps/{app_id}/alert-rules",
+                  "POST /v2/apps/{app_id}/alert-rules",
+                  "GET /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "PATCH /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "DELETE /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "GET /v2/apps/{app_id}/alerts"
+                ]
+              },
+              {
+                "group": "Uptime",
+                "icon": "heart-pulse",
+                "pages": [
+                  "GET /v2/apps/{app_id}/uptime"
+                ]
+              },
+              {
+                "group": "Resource usage",
+                "icon": "microchip",
+                "pages": [
+                  "GET /v2/apps/{app_id}/resource-usage"
+                ]
+              },
+              {
+                "group": "Metrics",
+                "icon": "chart-simple",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/metrics"
+                ]
+              },
+              {
+                "group": "Request logs",
+                "icon": "scroll",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/request-logs",
+                  "GET /v2/apps/{app_id}/request-logs/{request_uuid}"
+                ]
+              },
+              {
+                "group": "Spans",
+                "icon": "bars-staggered",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/spans"
                 ]
               }
             ]
