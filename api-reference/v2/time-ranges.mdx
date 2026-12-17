@@ -38,7 +38,7 @@ Next to `data`, the response has the time range as timestamps:
 
 ## Timestamps
 
-- A timestamp that you send without an offset is read as UTC. This applies to every timestamp in a parameter or a request body.
+- A timestamp without an offset in a request is read as UTC.
 - Every timestamp in a response is in UTC and ends in `Z`.
 - In a URL, write `+` as `%2B`. A timestamp in UTC that ends in `Z` avoids this.
 

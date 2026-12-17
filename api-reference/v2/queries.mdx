@@ -2,7 +2,7 @@
 title: "Queries"
 ---
 
-Three endpoints return data that you select with a request body: [Query metrics](/api-reference/v2/metrics/query-metrics), [Query request logs](/api-reference/v2/request-logs/query-request-logs) and [Query spans](/api-reference/v2/spans/query-spans).
+The query endpoints return data that you select with a request body: [Query metrics](/api-reference/v2/metrics/query-metrics), [Query request logs](/api-reference/v2/request-logs/query-request-logs) and [Query spans](/api-reference/v2/spans/query-spans).
 
 Send these requests with the HTTP method `QUERY`. Like `GET`, it is for requests that only read data, but it allows a request body. If your HTTP client cannot send `QUERY`, use `POST` instead. The response is the same.
 
@@ -44,12 +44,12 @@ Content-Type: application/json
 
 ## Request body
 
-The three endpoints share these fields:
+The query endpoints share these fields:
 
 | Field | Description |
 | --- | --- |
 | `since`, `until` | The [time range](/api-reference/v2/time-ranges). |
-| `filters` | The [filters](/api-reference/v2/filters) that a row must match. |
+| `filters` | The [filters](/api-reference/v2/filters), combined with AND. |
 | `sort_by` | The field to sort by and the direction. |
 | `limit` | The maximum number of rows to return. |
 | `next_token` | The token for the next [page](/api-reference/v2/pagination). |

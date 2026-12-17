@@ -4,7 +4,7 @@ title: "Filters"
 
 ## Filters as query parameters
 
-Endpoints that return a list have query parameters that filter its items. Each of these parameters has the name of the field it filters on.
+Endpoints that return a list have a query parameter for each field that you can filter by.
 
 ```http
 GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
@@ -13,11 +13,11 @@ GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
 - Filters are combined with AND.
 - To pass several values for one filter, repeat the parameter. The values are combined with OR.
 - A string filter is case-insensitive, and `*` is a wildcard for any characters.
-- A value that matches nothing, such as the name of an environment that does not exist, is not an error. The response then has an empty list.
+- If no item matches, for example because the environment does not exist, the response has an empty list.
 
 ## Filters in the request body
 
-A request to one of the three [query endpoints](/api-reference/v2/queries) can have up to 20 filters in the `filters` list of its body. The filters are combined with AND.
+The [query endpoints](/api-reference/v2/queries) accept up to 20 filters in the `filters` list of the request body. The filters are combined with AND.
 
 ```json
 {

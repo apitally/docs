@@ -53,5 +53,5 @@ These error codes are not specific to one endpoint. The page of an endpoint desc
 | 404 | `<object>_not_found`, for example `app_not_found` | The app or other object that the URL refers to does not exist in the team. | Check the ID or name in the URL. |
 | 405 | `method_not_allowed` | The endpoint does not accept the HTTP method. | Check the method. |
 | 422 | `validation_error` | The request has invalid input. | Correct the values listed in `details`. |
-| 429 | `rate_limit_exceeded` | More requests were sent with the API key than a [rate limit](/api-reference/v2/rate-limits) allows. | Wait for the number of seconds in the `Retry-After` header. |
+| 429 | `rate_limit_exceeded` | A [rate limit](/api-reference/v2/rate-limits) of the API key is exceeded. | Wait for the number of seconds in the `Retry-After` header. |
 | 500 | `internal_error` | The request failed because of an error at Apitally. | Try again later. |
