@@ -15,7 +15,7 @@ GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
 - A string filter is case-insensitive, and `*` is a wildcard for any characters.
 - A value that matches nothing, such as the name of an environment that does not exist, is not an error. The response then has an empty list.
 
-## Filters in queries
+## Filters in the request body
 
 A request to one of the three [query endpoints](/api-reference/v2/queries) can have up to 20 filters in the `filters` list of its body. The response has only the rows that match every filter.
 
