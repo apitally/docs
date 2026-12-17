@@ -39,20 +39,19 @@ A request with invalid input returns status code 422 and the error code `validat
 
 ## Error codes
 
+These error codes are not specific to one endpoint. The page of an endpoint describes the errors that are specific to it.
+
 | Status code | Error code | When | What to do |
 | --- | --- | --- | --- |
-| 400 | `query_limit_exceeded` | A query ran longer than 30 seconds or needed too much memory. | Use a shorter time range or more specific filters. |
+| 400 | `query_limit_exceeded` | A [query](/api-reference/v2/queries) ran longer than 30 seconds or needed too much memory. | Use a shorter time range or more specific filters. |
 | 401 | `invalid_api_key` | The API key is missing, unknown or disabled, or its user has left the team. | Check the `Authorization` header, or create a new API key. |
 | 403 | `write_scope_required` | The request makes a change with a read-only API key. | Use an API key with the read & write scope. |
 | 403 | `admin_role_required` | The request makes a change with a personal API key whose user is a member of the team. | Use a service API key, or the personal API key of an owner or admin. |
-| 403 | `not_included_in_plan` | The team's plan does not include API access, or the health check that the request enables. | Upgrade the plan. |
-| 403 | `plan_limit_reached` | The team has reached its plan's limit of apps or alert rules. | Upgrade the plan, or remove an app or alert rule. |
+| 403 | `not_included_in_plan` | The team's plan does not include API access, or a feature that the request enables. | Upgrade the plan. |
+| 403 | `plan_limit_reached` | The team has reached a limit of its plan. | Upgrade the plan, or delete an object that counts toward the limit. |
 | 404 | `not_found` | The URL matches no endpoint. | Check the URL. |
-| 404 | `app_not_found`, `environment_not_found`, `write_token_not_found`, `consumer_not_found`, `annotation_not_found`, `alert_rule_not_found`, `request_not_found` | The object that the URL names does not exist in the team. | Check the ID or name in the URL. |
+| 404 | `<object>_not_found`, for example `app_not_found` | The object that the URL names does not exist in the team. | Check the ID or name in the URL. |
 | 405 | `method_not_allowed` | The endpoint does not accept the HTTP method. | Check the method. |
-| 409 | `app_name_taken` | Another app of the team has the same or a similar name. | Choose another name. |
-| 409 | `write_token_limit_reached` | The app has 10 active write tokens. | Revoke a write token first. |
-| 409 | `last_write_token` | The write token is the app's only active one. | Create another write token first. |
 | 422 | `validation_error` | The request has invalid input. | Correct the values listed in `details`. |
 | 429 | `rate_limit_exceeded` | The API key has reached a [rate limit](/api-reference/v2/rate-limits). | Wait for the number of seconds in the `Retry-After` header. |
 | 500 | `internal_error` | The request failed because of an error at Apitally. | Try again later. |

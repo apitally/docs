@@ -51,8 +51,8 @@ A `next_token` keeps the [time range](/api-reference/v2/time-ranges) of the firs
 
 The three [query endpoints](/api-reference/v2/queries) take `limit` and `next_token` in the request body. To get the next page, send the same body again with `next_token` added.
 
-A query response in NDJSON or Arrow format is a stream and has no `next_token`. It returns up to 1,000,000 rows in one response. To get the rows beyond that, request a narrower time range.
+A query response in NDJSON or Arrow format is a [stream](/api-reference/v2/queries#streams) and has no pages.
 
 ## Lists without pagination
 
-The lists of apps, environments, write tokens and alert rules, and the uptime of an app, are always returned in full. They take no `limit` and return no `next_token`.
+A list that takes no `limit` is always returned in full. It returns no `next_token`.

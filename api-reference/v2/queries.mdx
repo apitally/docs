@@ -2,13 +2,7 @@
 title: "Queries"
 ---
 
-Three endpoints return data that you select with a request body:
-
-| Endpoint | Returns |
-| --- | --- |
-| [Query metrics](/api-reference/v2/metrics/query-metrics) | Request metrics in total, per group or per interval. |
-| [Query request logs](/api-reference/v2/request-logs/query-request-logs) | Logged requests. |
-| [Query spans](/api-reference/v2/spans/query-spans) | Spans of traces. |
+Three endpoints return data that you select with a request body: [Query metrics](/api-reference/v2/metrics/query-metrics), [Query request logs](/api-reference/v2/request-logs/query-request-logs) and [Query spans](/api-reference/v2/spans/query-spans).
 
 They use the HTTP method `QUERY`, which is safe and idempotent like `GET` and has a request body. If your HTTP client cannot send `QUERY`, send the same request with `POST`. Both work the same way.
 
@@ -50,14 +44,17 @@ Content-Type: application/json
 
 ## Request body
 
+The three endpoints share these fields:
+
 | Field | Description |
 | --- | --- |
 | `since`, `until` | The [time range](/api-reference/v2/time-ranges). |
-| `fields` | The fields to return, for request logs and spans. Query metrics takes `metrics` and `group_by` in their place. |
 | `filters` | The [filters](/api-reference/v2/filters) that a row must match. |
 | `sort_by` | The field to sort by and the direction. |
 | `limit` | The maximum number of rows to return. |
 | `next_token` | The token for the next [page](/api-reference/v2/pagination). |
+
+Each endpoint has its own fields that select what a row holds.
 
 ## Response formats
 

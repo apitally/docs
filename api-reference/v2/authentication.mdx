@@ -19,9 +19,7 @@ An API key has one of two scopes:
 | Read-only | Every `GET` request, and the three [query endpoints](/api-reference/v2/queries). |
 | Read & write | Everything, including requests that create, update or delete. |
 
-A personal API key can only make changes while its user is an owner or admin of the team. A service API key has no such condition.
-
-One exception: muting and unmuting an alert rule, a liveness check or a health check needs the read & write scope, and works for a user with any role.
+A personal API key can only make changes while its user is an owner or admin of the team, unless the endpoint states an exception. A service API key has no such condition.
 
 ## Errors
 
