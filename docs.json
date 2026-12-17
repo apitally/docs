@@ -451,23 +451,19 @@
                   "GET /v2/apps",
                   "POST /v2/apps",
                   "GET /v2/apps/{app_id}",
-                  "PATCH /v2/apps/{app_id}",
-                  {
-                    "group": "Environments",
-                    "pages": [
-                      "GET /v2/apps/{app_id}/envs",
-                      "GET /v2/apps/{app_id}/envs/{env}",
-                      "PATCH /v2/apps/{app_id}/envs/{env}"
-                    ]
-                  },
-                  {
-                    "group": "Write tokens",
-                    "pages": [
-                      "GET /v2/apps/{app_id}/write-tokens",
-                      "POST /v2/apps/{app_id}/write-tokens",
-                      "DELETE /v2/apps/{app_id}/write-tokens/{write_token_id}"
-                    ]
-                  }
+                  "PATCH /v2/apps/{app_id}"
+                ]
+              },
+              {
+                "group": "Environments & write tokens",
+                "icon": "key",
+                "pages": [
+                  "GET /v2/apps/{app_id}/envs",
+                  "GET /v2/apps/{app_id}/envs/{env}",
+                  "PATCH /v2/apps/{app_id}/envs/{env}",
+                  "GET /v2/apps/{app_id}/write-tokens",
+                  "POST /v2/apps/{app_id}/write-tokens",
+                  "DELETE /v2/apps/{app_id}/write-tokens/{write_token_id}"
                 ]
               },
               {
