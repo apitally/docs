@@ -465,6 +465,20 @@
                 ]
               },
               {
+                "group": "Resource usage",
+                "icon": "microchip",
+                "pages": [
+                  "GET /v2/apps/{app_id}/resource-usage"
+                ]
+              },
+              {
+                "group": "Uptime",
+                "icon": "heart-pulse",
+                "pages": [
+                  "GET /v2/apps/{app_id}/uptime"
+                ]
+              },
+              {
                 "group": "Team",
                 "icon": "users",
                 "pages": [
@@ -525,20 +539,6 @@
                   "GET /v2/apps/{app_id}/annotations/{annotation_id}",
                   "PATCH /v2/apps/{app_id}/annotations/{annotation_id}",
                   "DELETE /v2/apps/{app_id}/annotations/{annotation_id}"
-                ]
-              },
-              {
-                "group": "Resource usage",
-                "icon": "microchip",
-                "pages": [
-                  "GET /v2/apps/{app_id}/resource-usage"
-                ]
-              },
-              {
-                "group": "Uptime",
-                "icon": "heart-pulse",
-                "pages": [
-                  "GET /v2/apps/{app_id}/uptime"
                 ]
               },
               {
