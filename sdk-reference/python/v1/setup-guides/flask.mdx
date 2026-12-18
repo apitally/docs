@@ -29,7 +29,7 @@ After submitting, you will see tailored setup instructions for your app. These i
   The **write token** (`apt_...`) provided in the setup instructions uniquely identifies your app for the purpose of data ingestion only. It does not grant any kind of read access to your data.
 </Note>
 
-## Install the SDK
+## Set up SDK
 
 Install the Apitally SDK with the `flask` extra as a dependency in your project.
 
@@ -47,9 +47,7 @@ poetry add "apitally[flask]"
 ```
 </CodeGroup>
 
-## Initialize Apitally
-
-Call `apitally.init` with your Flask application, the write token, and other [configuration options](/sdk-reference/python/v1/configuration) immediately after creating the app.
+Then call `apitally.init` with your Flask application, the write token, and other [configuration options](/sdk-reference/python/v1/configuration) immediately after creating the app.
 
 ```python {6-10}
 import apitally

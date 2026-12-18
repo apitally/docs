@@ -29,7 +29,7 @@ After submitting, you will see tailored setup instructions for your app. These i
   The **write token** (`apt_...`) provided in the setup instructions uniquely identifies your app for the purpose of data ingestion only. It does not grant any kind of read access to your data.
 </Note>
 
-## Install the SDK
+## Set up SDK
 
 Install the Apitally SDK as a dependency in your project.
 
@@ -37,9 +37,7 @@ Install the Apitally SDK as a dependency in your project.
 dotnet add package Apitally
 ```
 
-## Initialize Apitally
-
-Call `AddApitally` with the write token and [other configuration options](/sdk-reference/dotnet/v1/configuration) when registering services in your `Program.cs` file. You can also configure Apitally in your `appsettings.json` file.
+Then call `AddApitally` with the write token and [other configuration options](/sdk-reference/dotnet/v1/configuration) when registering services in your `Program.cs` file. You can also configure Apitally in your `appsettings.json` file.
 
 <CodeGroup>
 ```csharp Program.cs {1,5-8}
