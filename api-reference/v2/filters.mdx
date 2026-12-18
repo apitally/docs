@@ -39,10 +39,10 @@ The query endpoints accept up to 20 filters in the `filters` list of the request
 
 | Operator | A row matches if the field |
 | --- | --- |
-| `eq`, `neq` | Is equal, or not equal, to `value`. |
+| `eq`, `neq` | Is equal, or not equal, to `value`. Case-sensitive for strings. |
 | `gt`, `gte`, `lt`, `lte` | Is greater than, at least, less than, or at most `value`. |
-| `in`, `not_in` | Is one, or none, of the values in the list. |
-| `like`, `not_like` | Matches, or does not match, a pattern in which `%` is a wildcard for any characters. |
+| `in`, `not_in` | Is one, or none, of the values in the list. Case-sensitive for strings. |
+| `like`, `not_like` | Matches, or does not match, a case-sensitive pattern in which `%` is a wildcard for any characters. |
 | `ilike`, `not_ilike` | The case-insensitive forms of `like` and `not_like`. |
 | `contains`, `not_contains` | Contains, or does not contain, `value` as a substring, case-insensitive. |
 | `exists`, `not_exists` | Has, or does not have, a value under `key`. |
