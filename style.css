@@ -17,15 +17,24 @@ html.dark #sidebar {
   scrollbar-color: #252b2b #0e151500;
 }
 
+/* The container of the version switcher is also rendered, empty, on pages without versions */
+header a:has(> .nav-logo) + div:empty {
+  display: none;
+}
+
 header div:has(> [data-component-part="version-select-trigger"]) {
   flex-shrink: 0;
-  margin-left: -0.5rem;
+  margin-left: 1.5rem;
   order: 1;
+}
+
+header div:has(> [data-component-part="version-select-trigger"]):has(~ [data-component-part="products-selector-trigger"]) {
+  margin-left: -0.5rem;
 }
 
 header [data-component-part="products-selector-trigger"] {
   flex-shrink: 0;
-  margin-left: 0.5rem;
+  margin-left: 1.5rem;
 }
 
 #page-context-menu button:not(:hover) {
@@ -61,7 +70,7 @@ header a:has(> .nav-logo) {
 
 @media (min-width: 1024px) {
   header div:has(> a > .nav-logo) {
-    flex: 0 0 30.5rem;
+    flex: 0 0 33.5rem;
   }
 }
 
@@ -70,4 +79,15 @@ header a:has(> .nav-logo) {
     flex: 0 1 18rem;
     min-width: 0;
   }
+}
+
+td code,
+th code {
+  white-space: nowrap;
+}
+
+/* Mintlify hyphenates words at line ends in field descriptions */
+.overflow-wrap-anywhere,
+.overflow-wrap-anywhere * {
+  hyphens: manual;
 }

@@ -1,0 +1,22 @@
+---
+title: "Authentication"
+---
+
+Send your API key in the `Authorization` header of every request:
+
+```http
+Authorization: Bearer <API key>
+```
+
+You create API keys in the Apitally dashboard under *Settings > API keys*. An API key belongs to one team and gives access to all apps of that team.
+
+## Scopes
+
+An API key has one of two scopes:
+
+- **Read-only** allows every request that only reads data.
+- **Read & write** allows every request, including those that create, update or delete.
+
+A personal API key belongs to a user. It allows changes only while that user is an owner or admin of the team. A service API key belongs to no user, so only its scope counts.
+
+If the API key is missing or invalid, or does not allow the request, the API returns an [error](/api-reference/v2/errors#error-codes) with status code 401 or 403.

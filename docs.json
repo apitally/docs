@@ -121,7 +121,7 @@
             "icon": "python",
             "versions": [
               {
-                "version": "v1",
+                "version": "SDK v1",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -152,7 +152,7 @@
                 ]
               },
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -186,7 +186,7 @@
             "icon": "node-js",
             "versions": [
               {
-                "version": "v1",
+                "version": "SDK v1",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -219,7 +219,7 @@
                 ]
               },
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -255,7 +255,7 @@
             "icon": "golang",
             "versions": [
               {
-                "version": "v1",
+                "version": "SDK v1",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -283,7 +283,7 @@
                 ]
               },
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -314,7 +314,7 @@
             "icon": "microsoft",
             "versions": [
               {
-                "version": "v1",
+                "version": "SDK v1",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -339,7 +339,7 @@
                 ]
               },
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -367,7 +367,7 @@
             "icon": "python",
             "versions": [
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -394,7 +394,7 @@
             "icon": "node-js",
             "versions": [
               {
-                "version": "v0",
+                "version": "SDK v0",
                 "groups": [
                   {
                     "group": "SDK reference",
@@ -420,40 +420,208 @@
       },
       {
         "anchor": "API reference",
-        "openapi": {
-          "source": "https://api.apitally.io/openapi.json",
-          "directory": "api-reference"
-        },
         "icon": "brackets-curly",
-        "pages": [
-          "api-reference",
+        "versions": [
           {
-            "group": "Team & apps",
-            "icon": "layer-group",
-            "pages": [
-              "GET /v1/team",
-              "GET /v1/apps",
-              "GET /v1/apps/{app_id}/consumers",
-              "GET /v1/apps/{app_id}/endpoints"
+            "version": "API v2",
+            "openapi": {
+              "source": "https://api.apitally.io/v2/openapi.json",
+              "directory": "api-reference/v2"
+            },
+            "groups": [
+              {
+                "group": "Overview",
+                "icon": "book",
+                "pages": [
+                  "api-reference/v2/introduction",
+                  "api-reference/v2/authentication",
+                  "api-reference/v2/errors",
+                  "api-reference/v2/pagination",
+                  "api-reference/v2/time-ranges",
+                  "api-reference/v2/filters",
+                  "api-reference/v2/rate-limits"
+                ]
+              },
+              {
+                "group": "Metrics",
+                "icon": "chart-simple",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/metrics"
+                ]
+              },
+              {
+                "group": "Request logs",
+                "icon": "scroll",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/request-logs",
+                  "GET /v2/apps/{app_id}/request-logs/{request_uuid}"
+                ]
+              },
+              {
+                "group": "Spans",
+                "icon": "bars-staggered",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/spans"
+                ]
+              },
+              {
+                "group": "Resource usage",
+                "icon": "microchip",
+                "pages": [
+                  "GET /v2/apps/{app_id}/resource-usage"
+                ]
+              },
+              {
+                "group": "Uptime",
+                "icon": "heart-pulse",
+                "pages": [
+                  "GET /v2/apps/{app_id}/uptime"
+                ]
+              },
+              {
+                "group": "Team",
+                "icon": "users",
+                "pages": [
+                  "GET /v2/team"
+                ]
+              },
+              {
+                "group": "Apps",
+                "icon": "layer-group",
+                "pages": [
+                  "GET /v2/apps",
+                  "POST /v2/apps",
+                  "GET /v2/apps/{app_id}",
+                  "PATCH /v2/apps/{app_id}"
+                ]
+              },
+              {
+                "group": "Environments",
+                "icon": "server",
+                "pages": [
+                  "GET /v2/apps/{app_id}/envs",
+                  "GET /v2/apps/{app_id}/envs/{env}",
+                  "PATCH /v2/apps/{app_id}/envs/{env}"
+                ]
+              },
+              {
+                "group": "Write tokens",
+                "icon": "key",
+                "pages": [
+                  "GET /v2/apps/{app_id}/write-tokens",
+                  "POST /v2/apps/{app_id}/write-tokens",
+                  "DELETE /v2/apps/{app_id}/write-tokens/{write_token_id}"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "icon": "route",
+                "pages": [
+                  "GET /v2/apps/{app_id}/endpoints"
+                ]
+              },
+              {
+                "group": "Consumers",
+                "icon": "fingerprint",
+                "pages": [
+                  "GET /v2/apps/{app_id}/consumers",
+                  "GET /v2/apps/{app_id}/consumers/{consumer_id}",
+                  "PATCH /v2/apps/{app_id}/consumers/{consumer_id}",
+                  "GET /v2/apps/{app_id}/consumer-groups"
+                ]
+              },
+              {
+                "group": "Annotations",
+                "icon": "thumbtack",
+                "pages": [
+                  "GET /v2/apps/{app_id}/annotations",
+                  "POST /v2/apps/{app_id}/annotations",
+                  "GET /v2/apps/{app_id}/annotations/{annotation_id}",
+                  "PATCH /v2/apps/{app_id}/annotations/{annotation_id}",
+                  "DELETE /v2/apps/{app_id}/annotations/{annotation_id}"
+                ]
+              },
+              {
+                "group": "Alerts",
+                "icon": "bell",
+                "pages": [
+                  "GET /v2/apps/{app_id}/alert-rules",
+                  "POST /v2/apps/{app_id}/alert-rules",
+                  "GET /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "PATCH /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "DELETE /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "GET /v2/apps/{app_id}/alerts"
+                ]
+              }
             ]
           },
           {
-            "group": "Metrics & request logs",
-            "icon": "chart-line",
-            "pages": [
-              "GET /v1/apps/{app_id}/traffic",
-              "GET /v1/apps/{app_id}/request-logs",
-              "GET /v1/apps/{app_id}/request-logs/{request_uuid}"
-            ]
-          },
-          {
-            "group": "Annotations",
-            "icon": "thumbtack",
-            "pages": [
-              "GET /v1/apps/{app_id}/annotations",
-              "POST /v1/apps/{app_id}/annotations",
-              "PATCH /v1/apps/{app_id}/annotations/{annotation_id}",
-              "DELETE /v1/apps/{app_id}/annotations/{annotation_id}"
+            "version": "API v1",
+            "openapi": {
+              "source": "https://api.apitally.io/v1/openapi.json",
+              "directory": "api-reference/v1"
+            },
+            "groups": [
+              {
+                "group": "Overview",
+                "icon": "book",
+                "pages": [
+                  "api-reference/v1/introduction"
+                ]
+              },
+              {
+                "group": "Metrics",
+                "icon": "chart-simple",
+                "pages": [
+                  "GET /v1/apps/{app_id}/traffic"
+                ]
+              },
+              {
+                "group": "Request logs",
+                "icon": "scroll",
+                "pages": [
+                  "GET /v1/apps/{app_id}/request-logs",
+                  "GET /v1/apps/{app_id}/request-logs/{request_uuid}"
+                ]
+              },
+              {
+                "group": "Team",
+                "icon": "users",
+                "pages": [
+                  "GET /v1/team"
+                ]
+              },
+              {
+                "group": "Apps",
+                "icon": "layer-group",
+                "pages": [
+                  "GET /v1/apps"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "icon": "route",
+                "pages": [
+                  "GET /v1/apps/{app_id}/endpoints"
+                ]
+              },
+              {
+                "group": "Consumers",
+                "icon": "fingerprint",
+                "pages": [
+                  "GET /v1/apps/{app_id}/consumers"
+                ]
+              },
+              {
+                "group": "Annotations",
+                "icon": "thumbtack",
+                "pages": [
+                  "GET /v1/apps/{app_id}/annotations",
+                  "POST /v1/apps/{app_id}/annotations",
+                  "PATCH /v1/apps/{app_id}/annotations/{annotation_id}",
+                  "DELETE /v1/apps/{app_id}/annotations/{annotation_id}"
+                ]
+              }
             ]
           }
         ]
@@ -914,6 +1082,54 @@
     {
       "source": "/sdk-reference/javascript-serverless/masking-filtering",
       "destination": "/sdk-reference/javascript-serverless/v0/masking-filtering"
+    },
+    {
+      "source": "/api-reference",
+      "destination": "/api-reference/v2/introduction"
+    },
+    {
+      "source": "/api-reference/team/get-team",
+      "destination": "/api-reference/v1/team/get-team"
+    },
+    {
+      "source": "/api-reference/apps/list-apps",
+      "destination": "/api-reference/v1/apps/list-apps"
+    },
+    {
+      "source": "/api-reference/consumers/list-consumers",
+      "destination": "/api-reference/v1/consumers/list-consumers"
+    },
+    {
+      "source": "/api-reference/endpoints/list-endpoints",
+      "destination": "/api-reference/v1/endpoints/list-endpoints"
+    },
+    {
+      "source": "/api-reference/metrics/get-traffic",
+      "destination": "/api-reference/v1/metrics/get-traffic"
+    },
+    {
+      "source": "/api-reference/request-logs/get-request-logs",
+      "destination": "/api-reference/v1/request-logs/get-request-logs"
+    },
+    {
+      "source": "/api-reference/request-logs/get-request-details",
+      "destination": "/api-reference/v1/request-logs/get-request-details"
+    },
+    {
+      "source": "/api-reference/annotations/list-annotations",
+      "destination": "/api-reference/v1/annotations/list-annotations"
+    },
+    {
+      "source": "/api-reference/annotations/create-annotation",
+      "destination": "/api-reference/v1/annotations/create-annotation"
+    },
+    {
+      "source": "/api-reference/annotations/update-annotation",
+      "destination": "/api-reference/v1/annotations/update-annotation"
+    },
+    {
+      "source": "/api-reference/annotations/delete-annotation",
+      "destination": "/api-reference/v1/annotations/delete-annotation"
     }
   ]
 }

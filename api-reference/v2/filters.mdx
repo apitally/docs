@@ -1,0 +1,62 @@
+---
+title: "Filters"
+---
+
+## Filters as query parameters
+
+Endpoints that return a list have a query parameter for each field that you can filter by.
+
+```http
+GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
+```
+
+- Filters are combined with AND.
+- Repeat the parameter to pass several values for a filter. They are combined with OR.
+- String filters are case-insensitive, and `*` is a wildcard for any characters.
+
+## Filters in the request body
+
+The query endpoints accept up to 20 filters in the `filters` list of the request body. The filters are combined with AND.
+
+```json
+{
+  "filters": [
+    { "field": "status_code", "op": "gte", "value": 500 },
+    { "field": "method", "op": "in", "value": ["POST", "PUT"] },
+    { "field": "request_headers", "key": "User-Agent", "op": "contains", "value": "python" }
+  ]
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `field` | The field to filter on. The page of each endpoint lists its fields with their types. |
+| `op` | The operator. The default is `eq`. |
+| `value` | The value to compare with. A list for `in` and `not_in`. Left out for `exists`, `not_exists`, `is_null` and `is_not_null`. |
+| `key` | Required for a field that holds several values. It selects one of them by the name of a header, the name of an attribute, or a JSONPath into a JSON body, such as `$.items[*].sku`. |
+
+### Operators
+
+| Operator | A row matches if the field |
+| --- | --- |
+| `eq`, `neq` | Is equal, or not equal, to `value`. Case-sensitive for strings. |
+| `gt`, `gte`, `lt`, `lte` | Is greater than, at least, less than, or at most `value`. |
+| `in`, `not_in` | Is one, or none, of the values in the list. Case-sensitive for strings. |
+| `like`, `not_like` | Matches, or does not match, a case-sensitive pattern in which `%` is a wildcard for any characters. |
+| `ilike`, `not_ilike` | The case-insensitive forms of `like` and `not_like`. |
+| `contains`, `not_contains` | Contains, or does not contain, `value` as a substring, case-insensitive. |
+| `exists`, `not_exists` | Has, or does not have, a value under `key`. |
+| `is_null`, `is_not_null` | Is, or is not, `null`. |
+
+### Operators by field type
+
+| Type | Operators |
+| --- | --- |
+| String | `eq`, `neq`, `in`, `not_in`, `like`, `not_like`, `ilike`, `not_ilike`, `contains`, `not_contains` |
+| Integer | `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `in`, `not_in` |
+| Timestamp | `eq`, `neq`, `gt`, `gte`, `lt`, `lte` |
+| ID, enum, boolean | `eq`, `neq`, `in`, `not_in` |
+| Headers | The operators for strings, and `exists`, `not_exists` |
+| Attributes, events, JSON | `exists`, `not_exists`, `is_null`, `is_not_null`, and the operators for the type of `value`, which is a string, a number or a boolean |
+
+A field that can be `null` also allows `is_null` and `is_not_null`.
