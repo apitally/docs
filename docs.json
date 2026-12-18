@@ -528,15 +528,10 @@
                 ]
               },
               {
-                "group": "Alerts",
-                "icon": "bell",
+                "group": "Resource usage",
+                "icon": "microchip",
                 "pages": [
-                  "GET /v2/apps/{app_id}/alert-rules",
-                  "POST /v2/apps/{app_id}/alert-rules",
-                  "GET /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "PATCH /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "DELETE /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
-                  "GET /v2/apps/{app_id}/alerts"
+                  "GET /v2/apps/{app_id}/resource-usage"
                 ]
               },
               {
@@ -547,10 +542,15 @@
                 ]
               },
               {
-                "group": "Resource usage",
-                "icon": "microchip",
+                "group": "Alerts",
+                "icon": "bell",
                 "pages": [
-                  "GET /v2/apps/{app_id}/resource-usage"
+                  "GET /v2/apps/{app_id}/alert-rules",
+                  "POST /v2/apps/{app_id}/alert-rules",
+                  "GET /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "PATCH /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "DELETE /v2/apps/{app_id}/alert-rules/{alert_rule_id}",
+                  "GET /v2/apps/{app_id}/alerts"
                 ]
               }
             ]
