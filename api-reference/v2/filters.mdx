@@ -16,7 +16,7 @@ GET /v2/apps/123/endpoints?method=GET&method=POST&path=/books/*
 
 ## Filters in the request body
 
-The query endpoints accept up to 20 filters in the `filters` list of the request body. The filters are combined with AND.
+The query endpoints accept up to 20 filters in the `filters` list of the request body. Each filter is an object that defines a condition on one field. The filters are combined with AND.
 
 ```json
 {
