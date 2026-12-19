@@ -10,6 +10,11 @@ Authorization: Bearer <API key>
 
 You create API keys in the Apitally dashboard under *Settings > API keys*. An API key belongs to one team and gives access to all apps of that team.
 
+## Types
+
+- **Personal** API keys belong to the user who creates them, and work only while that user is an active member of the team.
+- **Service** API keys belong to no user, so they keep working when their creator leaves the team. Only admins and owners can create them.
+
 ## Scopes
 
 An API key has one of two scopes:
@@ -17,6 +22,6 @@ An API key has one of two scopes:
 - **Read-only** allows every request that only reads data.
 - **Read & write** allows every request, including those that create, update or delete.
 
-A personal API key belongs to a user. It allows changes only while that user is an owner or admin of the team. A service API key belongs to no user, so only its scope counts.
+Only admins and owners can create an API key with the **Read & write** scope. A personal API key allows changes only while its user is an admin or owner of the team.
 
 If the API key is missing or invalid, or does not allow the request, the API returns an [error](/api-reference/v2/errors#error-codes) with status code 401 or 403.
