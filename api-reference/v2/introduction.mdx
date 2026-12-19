@@ -7,6 +7,7 @@ The Apitally API gives you access to the data that Apitally collects for your ap
 - The base URL is `https://api.apitally.io/v2`.
 - Every request needs an [API key](/api-reference/v2/authentication).
 - Request and response bodies are JSON. The query endpoints can also stream NDJSON or Arrow.
+- Timestamps are in ISO 8601 format. A timestamp without an offset in a request is read as UTC, and every timestamp in a response is in UTC.
 
 ## First request
 

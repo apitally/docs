@@ -437,7 +437,6 @@
                   "api-reference/v2/authentication",
                   "api-reference/v2/errors",
                   "api-reference/v2/pagination",
-                  "api-reference/v2/time-ranges",
                   "api-reference/v2/filters",
                   "api-reference/v2/rate-limits"
                 ]
@@ -644,6 +643,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/api-reference/v2/time-ranges",
+      "destination": "/api-reference/v2/introduction"
+    },
     {
       "source": "/quickstart",
       "destination": "/introduction"
