@@ -457,7 +457,7 @@
                 ]
               },
               {
-                "group": "Spans",
+                "group": "Traces",
                 "icon": "bars-staggered",
                 "pages": [
                   "QUERY /v2/apps/{app_id}/spans"
