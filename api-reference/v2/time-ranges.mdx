@@ -41,22 +41,13 @@ The response includes the time range as timestamps:
 
 ## Intervals and time zones
 
-[Query metrics](/api-reference/v2/metrics/query-metrics) returns a time series if the request sets `interval`. It splits the time range into intervals and returns the metrics of each interval. Two fields of the request body control this:
+Endpoints that return a time series split the time range into intervals and return one row per interval. They have two parameters for this:
 
 - `interval` is the length of the intervals, as a duration such as `PT1H` or `P1D`.
 - `timezone` is the time zone in which intervals begin and end, as an IANA time zone name. The default is `UTC`.
 
-The number of requests per day in Berlin, for the last 7 days:
-
-```json
-{
-  "since": "P7D",
-  "interval": "P1D",
-  "timezone": "Europe/Berlin",
-  "metrics": ["requests"]
-}
-```
+For example, `interval` set to `P1D` and `timezone` set to `Europe/Berlin` give one row per day in Berlin.
 
 - Each row has the start and end of its interval in `period_start` and `period_end`.
 - Intervals are aligned to the clock, for example to full hours for `PT1H`. The first and the last interval are shorter if `since` and `until` do not fall on a boundary.
-- Intervals without requests are left out of the response.
+- Intervals without data are left out of the response.
