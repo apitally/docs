@@ -33,12 +33,12 @@ You can also manage annotations through the [Apitally API](/api-reference/v2/ann
 For example, this `curl` command creates an annotation for a deployment to `prod` and links it to the release notes in GitHub.
 
 ```bash
-curl --fail -H "Api-Key: $APITALLY_API_KEY" \
+curl --fail -H "Authorization: Bearer $APITALLY_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "label": "Deploy v1.2.3",
     "env": "prod",
     "url": "https://github.com/example/api/releases/tag/v1.2.3"
   }' \
-  https://api.apitally.io/v1/apps/123/annotations
+  https://api.apitally.io/v2/apps/123/annotations
 ```
