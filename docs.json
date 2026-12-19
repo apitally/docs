@@ -437,7 +437,6 @@
                   "api-reference/v2/authentication",
                   "api-reference/v2/errors",
                   "api-reference/v2/pagination",
-                  "api-reference/v2/time-ranges",
                   "api-reference/v2/filters",
                   "api-reference/v2/rate-limits"
                 ]
@@ -462,13 +461,6 @@
                 "icon": "bars-staggered",
                 "pages": [
                   "QUERY /v2/apps/{app_id}/spans"
-                ]
-              },
-              {
-                "group": "Resource usage",
-                "icon": "microchip",
-                "pages": [
-                  "GET /v2/apps/{app_id}/resource-usage"
                 ]
               },
               {
