@@ -644,10 +644,6 @@
   },
   "redirects": [
     {
-      "source": "/api-reference/v2/time-ranges",
-      "destination": "/api-reference/v2/introduction"
-    },
-    {
       "source": "/quickstart",
       "destination": "/introduction"
     },
