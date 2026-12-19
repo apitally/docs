@@ -6,7 +6,7 @@ The Apitally API gives you access to the data that Apitally collects for your ap
 
 - The base URL is `https://api.apitally.io`.
 - Requests are authenticated with an [API key](/api-reference/v2/authentication), sent as a bearer token in the `Authorization` header.
-- Request and response bodies are JSON. The query endpoints can also stream NDJSON (`Accept: application/x-ndjson`) or Arrow (`Accept: application/vnd.apache.arrow.stream`).
+- Request and response bodies are JSON. The query endpoints can also stream NDJSON or Arrow, selected with the `Accept` header.
 - Timestamps are in ISO 8601 format. A timestamp without an offset in a request is read as UTC, and every timestamp in a response is in UTC.
 
 ## First request
