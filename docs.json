@@ -465,13 +465,6 @@
                 ]
               },
               {
-                "group": "Resource usage",
-                "icon": "microchip",
-                "pages": [
-                  "GET /v2/apps/{app_id}/resource-usage"
-                ]
-              },
-              {
                 "group": "Uptime",
                 "icon": "heart-pulse",
                 "pages": [
