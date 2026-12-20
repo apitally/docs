@@ -457,6 +457,13 @@
                 ]
               },
               {
+                "group": "Application logs",
+                "icon": "file-lines",
+                "pages": [
+                  "QUERY /v2/apps/{app_id}/application-logs"
+                ]
+              },
+              {
                 "group": "Traces",
                 "icon": "bars-staggered",
                 "pages": [
