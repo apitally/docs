@@ -442,32 +442,14 @@
                 ]
               },
               {
-                "group": "Metrics",
+                "group": "Metrics, logs & traces",
                 "icon": "chart-simple",
                 "pages": [
-                  "QUERY /v2/apps/{app_id}/metrics"
-                ]
-              },
-              {
-                "group": "Request logs",
-                "icon": "scroll",
-                "pages": [
+                  "QUERY /v2/apps/{app_id}/metrics",
                   "QUERY /v2/apps/{app_id}/request-logs",
+                  "QUERY /v2/apps/{app_id}/application-logs",
+                  "QUERY /v2/apps/{app_id}/spans",
                   "GET /v2/apps/{app_id}/request-logs/{request_uuid}"
-                ]
-              },
-              {
-                "group": "Application logs",
-                "icon": "file-lines",
-                "pages": [
-                  "QUERY /v2/apps/{app_id}/application-logs"
-                ]
-              },
-              {
-                "group": "Traces",
-                "icon": "bars-staggered",
-                "pages": [
-                  "QUERY /v2/apps/{app_id}/spans"
                 ]
               },
               {
