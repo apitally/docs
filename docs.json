@@ -447,9 +447,9 @@
                 "pages": [
                   "QUERY /v2/apps/{app_id}/metrics",
                   "QUERY /v2/apps/{app_id}/request-logs",
-                  "GET /v2/apps/{app_id}/request-logs/{request_uuid}",
                   "QUERY /v2/apps/{app_id}/application-logs",
-                  "QUERY /v2/apps/{app_id}/spans"
+                  "QUERY /v2/apps/{app_id}/spans",
+                  "GET /v2/apps/{app_id}/request-logs/{request_uuid}"
                 ]
               },
               {
