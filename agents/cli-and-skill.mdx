@@ -34,9 +34,10 @@ It's open-source and also published as an npm package, so you can run it with `n
 - Retrieve API metrics with various aggregation options and filters
 - Retrieve request logs with filters and field selection, including headers and payloads
 - Fetch full details about specific API requests, including application logs and traces
+- Retrieve application logs across requests with filters and field selection
 - Retrieve traces with associated attributes and events
 - Load data into a local DuckDB database and run arbitrary SQL queries against it
-- List apps, consumers, and endpoints in your team
+- List apps, consumers, consumer groups, endpoints, annotations, and alerts in your team
 
 All commands output newline-delimited JSON to stdout by default.
 
@@ -105,19 +106,23 @@ You can also set the API key via the `APITALLY_API_KEY` environment variable, or
 
 ## Commands
 
-| Command           | Description                                                                                                       |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `auth`            | Configure API key                                                                                                 |
-| `whoami`          | Check authentication and show team info                                                                           |
-| `apps`            | List all apps in your team                                                                                        |
-| `consumers`       | List consumers for an app                                                                                         |
-| `endpoints`       | List endpoints for an app, with method and path filters                                                           |
-| `metrics`         | Fetch metrics for an app, with filters and different aggregation options                                          |
-| `request-logs`    | Fetch request log data, with filters and field selection                                                          |
-| `request-details` | Fetch full details for a specific request and response, including headers, payloads, application logs, and spans  |
-| `traces`          | Fetch spans for an app, with filters and field selection                                                         |
-| `sql`             | Run SQL queries against a local DuckDB database                                                                   |
-| `reset-db`        | Drop and recreate all tables in the local DuckDB database                                                         |
+| Command            | Description                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `auth`             | Configure API key                                                                                                |
+| `whoami`           | Check authentication and show team info                                                                          |
+| `apps`             | List all apps in your team, with environments                                                                    |
+| `consumers`        | List consumers for an app                                                                                        |
+| `consumer-groups`  | List consumer groups for an app                                                                                  |
+| `endpoints`        | List endpoints for an app, with method and path filters                                                          |
+| `annotations`      | List annotations (e.g. releases) for an app                                                                      |
+| `alerts`           | List alerts for an app                                                                                           |
+| `metrics`          | Fetch metrics for an app, with filters and different aggregation options                                         |
+| `request-logs`     | Fetch request log data, with filters and field selection                                                         |
+| `request-details`  | Fetch full details for a specific request and response, including headers, payloads, application logs, and spans |
+| `application-logs` | Fetch application logs for an app, with filters and field selection                                              |
+| `spans`            | Fetch spans for an app, with filters and field selection                                                         |
+| `sql`              | Run SQL queries against a local DuckDB database                                                                  |
+| `reset-db`         | Drop and recreate the CLI's tables in the local DuckDB database                                                  |
 
 Run `npx @apitally/cli --help` for detailed usage information, or refer to the [command reference](https://github.com/apitally/cli/blob/main/skills/apitally-cli/references/commands.md) in the skill.
 
