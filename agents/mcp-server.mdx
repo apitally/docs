@@ -83,6 +83,25 @@ Then sign in when Cursor asks you to connect the MCP server.
 4. Select *Global*, then *Copilot Global*.
 5. Sign in when VS Code asks you to authenticate.
 
+### Antigravity
+
+In the Antigravity App:
+
+1. Go to *Plugins > Installed*, scroll to *MCP Servers*, and click *Add MCP Server* (+), then *+ Custom*.
+2. Enter `https://mcp.apitally.io/mcp` as the server URL and click *Continue*.
+3. Confirm the name, keep *OAuth client* set to *Automatic*, and click *Add*.
+4. Click *Authenticate* next to the server, sign in in your browser, and paste the authorization code into Antigravity if prompted.
+
+If you use the Antigravity CLI, add the MCP server from your terminal instead:
+
+```bash
+agy mcp add apitally https://mcp.apitally.io/mcp
+```
+
+Then run `/mcp` in the CLI, select `apitally`, and choose *Authenticate*.
+
+The Antigravity App, CLI, IDE, and IDE extensions share this configuration in `~/.gemini/config/mcp_config.json`.
+
 ### Claude
 
 In [claude.ai](https://claude.ai) or the Claude desktop app:
