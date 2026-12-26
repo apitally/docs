@@ -30,3 +30,7 @@ If you exceed a monthly quota, Apitally stops ingesting the data covered by that
 On the Starter and Premium plans, you can enable usage-based billing under *Settings > Billing* in the dashboard. With usage-based billing enabled, data ingestion continues beyond your monthly quotas, and you are charged for the additional requests, logs or spans.
 
 Usage-based billing is disabled by default.
+
+You can also set a monthly spending limit for usage-based billing. When your spending in a calendar month reaches the limit, Apitally pauses ingestion of request logs, application logs and spans beyond your quotas until the start of the next month, or until you raise or remove the limit. Your API metrics are not affected.
+
+Ingestion pauses shortly after the limit is reached, so your spending can slightly exceed it. Team owners are notified by email at 80% and 100% of the limit.
